@@ -6,10 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 
-<title>SID Library | PDF Library</title>
+<!-- SEO META TAGS -->
+<title>Free Educational PDF Books & Study Materials | SID Library</title>
 
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Explore free educational PDF books, study materials, notes and previous year question papers on SID Library. Find useful learning resources in one place.">
+
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<meta name="author" content="SID Library">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://pdf.sidlibrary.in/">
+
+<!-- SID LIBRARY FAVICON -->
+<link rel="icon" type="image/png"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s32"
+sizes="32x32">
+
+<link rel="icon" type="image/png"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s16"
+sizes="16x16">
+
+<link rel="apple-touch-icon"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s180">
 
 <!-- Font Awesome 6 -->
 <link rel="stylesheet"
@@ -18,8 +37,20 @@
 <!-- Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
- rel="stylesheet">
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SID Library">
+<meta property="og:title" content="Free Educational PDF Books | SID Library">
+<meta property="og:description" content="Explore free educational PDF books, notes and study materials on SID Library.">
+<meta property="og:url" content="https://pdf.sidlibrary.in/">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280">
+<meta property="og:image:alt" content="SID Library Logo">
+
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Educational PDF Books | SID Library">
+<meta name="twitter:description" content="Explore free educational PDF books, notes and study materials on SID Library.">
+<meta name="twitter:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280">
 
 <style>
 /* ==========================================
@@ -989,7 +1020,10 @@ a {
 
     </div>
 
-    <div class="posts-list" id="postsList">
+    <div class="posts-list"
+     id="postsList"
+     aria-live="polite"
+     aria-busy="true">
 
       <div class="skeleton"></div>
       <div class="skeleton"></div>
@@ -1090,7 +1124,7 @@ a {
 
 const CONFIG = {
 
-  BLOG_URL: "https://www.sidlibrary.in",
+  BLOG_URL: window.location.origin,
 
   LABEL: "pdf",
 
