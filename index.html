@@ -1,1 +1,1634 @@
-404
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>SID Library | PDF Library</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font Awesome 6 -->
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+ rel="stylesheet">
+
+<style>
+/* ==========================================
+   SID LIBRARY - MASTER CONFIGURATION
+========================================== */
+
+:root {
+  --primary: #09090b;
+  --accent: #2563eb;
+  --background: #f4f4f5;
+  --surface: #ffffff;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --whatsapp: #25d366;
+
+  --header-height: 70px;
+  --container: 1100px;
+  --radius: 13px;
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 0;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.sid-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  width: min(var(--container), 94%);
+  height: var(--header-height);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ORIGINAL LOGO */
+
+.sid-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sid-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 190px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+/* DESKTOP NAVIGATION */
+
+.sid-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.sid-nav a {
+  color: #52525b;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.sid-nav a:hover,
+.sid-nav a.active {
+  color: #09090b;
+}
+
+.nav-home {
+  background: #09090b;
+  color: white !important;
+  padding: 10px 17px;
+  border-radius: 8px;
+}
+
+/* MOBILE MENU BUTTON */
+
+.mobile-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #f4f4f5;
+  color: #18181b;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+.mobile-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 20px rgba(0,0,0,.06);
+  padding: 12px 5%;
+}
+
+.mobile-nav.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  color: #3f3f46;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+.mobile-nav a:last-child {
+  border: 0;
+}
+
+.mobile-nav a i {
+  width: 20px;
+  color: #71717a;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.sid-container {
+  width: min(900px, 92%);
+  margin: 32px auto;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #09090b, #27272a);
+  color: white;
+  padding: 42px 32px;
+  border-radius: 17px;
+  margin-bottom: 25px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.08);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+  right: -75px;
+  top: -110px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+}
+
+.hero-label i {
+  color: #60a5fa;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  margin: 13px 0 8px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #a1a1aa;
+  font-size: 14px;
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* HERO INFO */
+
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.hero-info span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #d4d4d8;
+}
+
+.hero-info i {
+  color: #60a5fa;
+}
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.search-wrapper {
+  margin-bottom: 27px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  transition: .2s;
+}
+
+.search-box:focus-within {
+  border-color: #a1a1aa;
+  box-shadow: 0 0 0 4px rgba(0,0,0,.04);
+}
+
+.search-icon {
+  position: absolute;
+  left: 17px;
+  color: #71717a;
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 55px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 18px 0 48px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: #a1a1aa;
+}
+
+.clear-search {
+  display: none;
+  margin-right: 13px;
+  color: #71717a;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.section-title i {
+  color: #dc2626;
+}
+
+.post-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e4e4e7;
+  color: #52525b;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   POST GRID
+========================================== */
+
+.posts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* POST CARD */
+
+.post-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  animation: fadeIn .3s ease both;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: #c4c4c9;
+  box-shadow: 0 8px 22px rgba(0,0,0,.055);
+}
+
+/* PDF ICON */
+
+.pdf-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  background: #fef2f2;
+  color: #dc2626;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+/* POST INFORMATION */
+
+.post-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-title {
+  color: #27272a;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a1a1aa;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.post-label i {
+  font-size: 9px;
+}
+
+.post-arrow {
+  flex-shrink: 0;
+  color: #a1a1aa;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.post-card:hover .post-arrow {
+  color: #09090b;
+  transform: translate(2px,-2px);
+}
+
+/* ==========================================
+   LOADING SKELETON
+========================================== */
+
+.skeleton {
+  height: 76px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    #eeeeef 25%,
+    #f8f8f8 50%,
+    #eeeeef 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   EMPTY / ERROR MESSAGE
+========================================== */
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  text-align: center;
+  padding: 42px 15px;
+  color: #71717a;
+}
+
+.empty-state i {
+  display: block;
+  font-size: 30px;
+  color: #a1a1aa;
+  margin-bottom: 13px;
+}
+
+.empty-state p {
+  font-size: 13px;
+}
+
+.retry-btn {
+  margin-top: 15px;
+  background: #09090b;
+  color: white;
+  padding: 9px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* ==========================================
+   LOAD MORE
+========================================== */
+
+.load-more-wrapper {
+  text-align: center;
+  margin: 28px 0;
+}
+
+.load-more-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+  min-height: 46px;
+  padding: 12px 23px;
+  border: none;
+  border-radius: 9px;
+  background: #09090b;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.load-more-btn:hover {
+  background: #3f3f46;
+  transform: translateY(-2px);
+}
+
+.load-more-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.load-more-btn .fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.end-message {
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 12px;
+  padding: 12px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.sid-footer {
+  background: #18181b;
+  color: #a1a1aa;
+  text-align: center;
+  padding: 26px 15px;
+  margin-top: 45px;
+  font-size: 12px;
+}
+
+.sid-footer strong {
+  color: white;
+}
+
+/* ==========================================
+   BACK TO TOP
+========================================== */
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #09090b;
+  color: white;
+  border-radius: 11px;
+  font-size: 17px;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 5px 20px rgba(0,0,0,.18);
+  z-index: 1500;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: .25s;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #3f3f46;
+}
+
+/* ==========================================
+   STICKY WHATSAPP BAR
+========================================== */
+
+.whatsapp-bar {
+  display: none;
+}
+
+@media (max-width: 680px) {
+
+  body {
+    padding-bottom: 56px;
+  }
+
+  .whatsapp-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(0,0,0,.08);
+  }
+
+  .whatsapp-join {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    color: #18181b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .whatsapp-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    color: white;
+    background: var(--whatsapp);
+    font-size: 19px;
+    animation: waPulse 1.8s infinite;
+  }
+
+  @keyframes waPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+    70% { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* Back-to-top stays above WhatsApp bar */
+
+  .back-to-top {
+    right: 15px;
+    bottom: 73px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE BREAKPOINTS
+========================================== */
+
+@media(max-width:850px) {
+
+  .header-inner {
+    width: 94%;
+  }
+
+  .sid-nav {
+    gap: 16px;
+  }
+
+  .sid-container {
+    width: 94%;
+  }
+
+}
+
+@media(max-width:680px) {
+
+  :root {
+    --header-height: 62px;
+  }
+
+  .sid-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .sid-logo img {
+    max-width: 160px;
+    max-height: 42px;
+  }
+
+  .sid-container {
+    width: 92%;
+    margin: 22px auto;
+  }
+
+  .hero {
+    padding: 29px 22px;
+    border-radius: 14px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .posts-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .post-card {
+    padding: 14px;
+  }
+
+  .post-title {
+    font-size: 13px;
+  }
+
+  .section-title {
+    font-size: 17px;
+  }
+
+}
+
+@media(max-width:380px) {
+
+  .sid-logo img {
+    max-width: 135px;
+  }
+
+  .hero {
+    padding: 25px 18px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero-info {
+    gap: 10px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .post-counter {
+    font-size: 10px;
+  }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================
+     HEADER
+====================================== -->
+
+<header class="sid-header">
+
+  <div class="header-inner">
+
+    <a href="https://www.sidlibrary.in/"
+       class="sid-logo"
+       aria-label="SID Library Home">
+
+      <!-- Original SID Library Logo -->
+      <img
+        src="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280"
+        alt="SID Library"
+        loading="eager"
+      >
+
+    </a>
+
+    <nav class="sid-nav">
+
+      <a href="https://www.sidlibrary.in/" class="nav-home">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+
+      <a href="#pdf-library" class="active">
+        PDF Library
+      </a>
+
+      <a href="https://www.sidlibrary.in/p/about.html">
+        About
+      </a>
+
+      <a href="https://www.sidlibrary.in/p/contact.html">
+        Contact
+      </a>
+
+    </nav>
+
+    <button class="mobile-menu-btn"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+
+  <nav class="mobile-nav" id="mobileNav">
+
+    <a href="https://www.sidlibrary.in/">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <a href="#pdf-library">
+      <i class="fa-solid fa-file-pdf"></i> PDF Library
+    </a>
+
+    <a href="https://www.sidlibrary.in/p/about.html">
+      <i class="fa-solid fa-circle-info"></i> About Us
+    </a>
+
+    <a href="https://www.sidlibrary.in/p/contact.html">
+      <i class="fa-solid fa-envelope"></i> Contact
+    </a>
+
+  </nav>
+
+</header>
+
+
+<!-- ======================================
+     MAIN
+====================================== -->
+
+<main class="sid-container">
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-label">
+      <i class="fa-solid fa-book-open"></i>
+      SID LIBRARY RESOURCES
+    </div>
+
+    <h1>PDF Library</h1>
+
+    <p>
+      Explore and access educational PDF resources
+      in one place. Find your favourite study materials
+      quickly and easily.
+    </p>
+
+    <div class="hero-info">
+
+      <span>
+        <i class="fa-solid fa-file-pdf"></i>
+        PDF Resources
+      </span>
+
+      <span>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Quick Search
+      </span>
+
+      <span>
+        <i class="fa-solid fa-mobile-screen"></i>
+        Mobile Friendly
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- SEARCH -->
+
+  <div class="search-wrapper">
+
+    <div class="search-box">
+
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+      <input
+        type="search"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search PDF documents..."
+        autocomplete="off"
+        aria-label="Search PDF posts"
+      >
+
+      <button class="clear-search"
+              id="clearSearch"
+              aria-label="Clear search">
+
+        <i class="fa-solid fa-xmark"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- PDF LIST -->
+
+  <section id="pdf-library">
+
+    <div class="section-heading">
+
+      <h2 class="section-title">
+        <i class="fa-solid fa-file-pdf"></i>
+        All PDF Resources
+      </h2>
+
+      <span class="post-counter" id="postCount">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Loading
+      </span>
+
+    </div>
+
+    <div class="posts-list" id="postsList">
+
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+
+    </div>
+
+
+    <!-- LOAD MORE -->
+
+    <div class="load-more-wrapper">
+
+      <button class="load-more-btn"
+              id="loadMore"
+              hidden>
+
+        <i class="fa-solid fa-plus"></i>
+        <span>Load More Posts</span>
+
+      </button>
+
+      <div class="end-message" id="endMessage" hidden>
+        <i class="fa-solid fa-circle-check"></i>
+        You have reached the end.
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ======================================
+     FOOTER
+====================================== -->
+
+<footer class="sid-footer">
+
+  © <span id="currentYear"></span>
+  <strong>SID Library</strong>.
+  All Rights Reserved.
+
+</footer>
+
+
+<!-- ======================================
+     BACK TO TOP
+====================================== -->
+
+<button class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top"
+        title="Back to top">
+
+  <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+<!-- ======================================
+     WHATSAPP STICKY BAR
+====================================== -->
+
+<div class="whatsapp-bar">
+
+  <a
+    href="https://whatsapp.com/channel/0029Vb8Ze7gHgZWbRWrWnq2h"
+    class="whatsapp-join"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    <span class="whatsapp-icon">
+      <i class="fa-brands fa-whatsapp"></i>
+    </span>
+
+    <span>Join Our WhatsApp Channel</span>
+
+    <i class="fa-solid fa-arrow-up-right-from-square"
+       style="font-size:10px;color:#71717a"></i>
+
+  </a>
+
+</div>
+
+
+<!-- ======================================
+     JAVASCRIPT
+====================================== -->
+
+<script>
+
+/* ==========================================
+   1. CONFIGURATION
+   EDIT SETTINGS HERE
+========================================== */
+
+const CONFIG = {
+
+  BLOG_URL: "https://www.sidlibrary.in",
+
+  LABEL: "pdf",
+
+  POSTS_PER_PAGE: 7,
+
+  WHATSAPP_URL:
+    "https://whatsapp.com/channel/0029Vb8Ze7gHgZWbRWrWnq2h"
+
+};
+
+
+/* ==========================================
+   2. ELEMENTS
+========================================== */
+
+const elements = {
+
+  posts: document.getElementById("postsList"),
+
+  search: document.getElementById("searchInput"),
+
+  counter: document.getElementById("postCount"),
+
+  loadMore: document.getElementById("loadMore"),
+
+  endMessage: document.getElementById("endMessage"),
+
+  clearSearch: document.getElementById("clearSearch"),
+
+  backToTop: document.getElementById("backToTop"),
+
+  menuToggle: document.getElementById("menuToggle"),
+
+  mobileNav: document.getElementById("mobileNav")
+
+};
+
+
+/* ==========================================
+   3. STATE
+========================================== */
+
+let state = {
+
+  posts: [],
+
+  startIndex: 1,
+
+  loading: false,
+
+  hasMore: true,
+
+  callbackId: 0,
+
+  error: false
+
+};
+
+
+/* CURRENT YEAR */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+
+/* ==========================================
+   4. MOBILE MENU
+========================================== */
+
+elements.menuToggle.addEventListener("click", () => {
+
+  const opened =
+    elements.mobileNav.classList.toggle("open");
+
+  elements.menuToggle.setAttribute(
+    "aria-expanded",
+    String(opened)
+  );
+
+  elements.menuToggle.innerHTML = opened
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+elements.mobileNav.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    elements.mobileNav.classList.remove("open");
+
+    elements.menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    elements.menuToggle.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+
+/* ==========================================
+   5. BACK TO TOP
+========================================== */
+
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 300) {
+
+    elements.backToTop.classList.add("show");
+
+  } else {
+
+    elements.backToTop.classList.remove("show");
+
+  }
+
+}, { passive: true });
+
+
+elements.backToTop.addEventListener("click", () => {
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+
+/* ==========================================
+   6. LOADING UI
+========================================== */
+
+function setLoadingUI(loading) {
+
+  elements.loadMore.disabled = loading;
+
+  elements.loadMore.innerHTML = loading
+
+    ? '<i class="fa-solid fa-spinner"></i><span>Loading Posts...</span>'
+
+    : '<i class="fa-solid fa-plus"></i><span>Load More Posts</span>';
+
+}
+
+
+/* ==========================================
+   7. EMPTY MESSAGE
+========================================== */
+
+function showMessage(message, icon = "fa-folder-open") {
+
+  elements.posts.innerHTML = "";
+
+  const box = document.createElement("div");
+
+  box.className = "empty-state";
+
+  const symbol = document.createElement("i");
+
+  symbol.className = "fa-solid " + icon;
+
+  const text = document.createElement("p");
+
+  text.textContent = message;
+
+  box.append(symbol, text);
+
+  elements.posts.appendChild(box);
+
+}
+
+
+/* ==========================================
+   8. FETCH BLOGGER POSTS
+========================================== */
+
+function fetchPosts() {
+
+  if (state.loading || !state.hasMore) return;
+
+  state.loading = true;
+
+  state.error = false;
+
+  setLoadingUI(true);
+
+  elements.loadMore.hidden = false;
+
+  elements.endMessage.hidden = true;
+
+
+  const callback =
+    "sidLibraryCallback_" + (++state.callbackId);
+
+  const script = document.createElement("script");
+
+  let finished = false;
+
+
+  function cleanup() {
+
+    if (finished) return;
+
+    finished = true;
+
+    clearTimeout(timer);
+
+    state.loading = false;
+
+    setLoadingUI(false);
+
+    script.remove();
+
+    try {
+      delete window[callback];
+    } catch (e) {
+      window[callback] = undefined;
+    }
+
+  }
+
+
+  const timer = setTimeout(() => {
+
+    cleanup();
+
+    state.error = true;
+
+    if (!state.posts.length) {
+
+      showMessage(
+        "Unable to load PDF resources. Please try again.",
+        "fa-triangle-exclamation"
+      );
+
+    }
+
+    elements.loadMore.hidden = false;
+
+    elements.loadMore.innerHTML =
+      '<i class="fa-solid fa-rotate-right"></i><span>Try Again</span>';
+
+  }, 15000);
+
+
+  window[callback] = function(data) {
+
+    const entries =
+      data?.feed?.entry || [];
+
+    const newPosts = [];
+
+
+    entries.forEach(entry => {
+
+      const title =
+        entry.title?.$t || "Untitled";
+
+      const alternate =
+        entry.link?.find(
+          link => link.rel === "alternate"
+        );
+
+      if (alternate?.href) {
+
+        newPosts.push({
+
+          title: title,
+
+          url: alternate.href
+
+        });
+
+      }
+
+    });
+
+
+    state.posts.push(...newPosts);
+
+    state.startIndex += entries.length;
+
+    state.hasMore =
+      entries.length === CONFIG.POSTS_PER_PAGE;
+
+    cleanup();
+
+    renderPosts();
+
+    updateLoadMore();
+
+  };
+
+
+  const base =
+    CONFIG.BLOG_URL.replace(/\/+$/, "");
+
+  const labelPath =
+    CONFIG.LABEL
+      ? "/-/" + encodeURIComponent(CONFIG.LABEL)
+      : "";
+
+  const feedURL =
+    base +
+    "/feeds/posts/default" +
+    labelPath +
+    "?alt=json-in-script" +
+    "&max-results=" + CONFIG.POSTS_PER_PAGE +
+    "&start-index=" + state.startIndex +
+    "&callback=" + callback;
+
+
+  script.src = feedURL;
+
+  script.onerror = () => {
+
+    cleanup();
+
+    state.error = true;
+
+    if (!state.posts.length) {
+
+      showMessage(
+        "Unable to connect to Blogger. Check your internet connection.",
+        "fa-wifi"
+      );
+
+    }
+
+    elements.loadMore.hidden = false;
+
+    elements.loadMore.innerHTML =
+      '<i class="fa-solid fa-rotate-right"></i><span>Try Again</span>';
+
+  };
+
+
+  document.head.appendChild(script);
+
+}
+
+
+/* ==========================================
+   9. UPDATE LOAD MORE
+========================================== */
+
+function updateLoadMore() {
+
+  if (state.hasMore) {
+
+    elements.loadMore.hidden = false;
+
+    elements.endMessage.hidden = true;
+
+  } else {
+
+    elements.loadMore.hidden = true;
+
+    elements.endMessage.hidden =
+      state.posts.length === 0 ? true : false;
+
+  }
+
+}
+
+
+/* ==========================================
+   10. RENDER POSTS
+========================================== */
+
+function renderPosts() {
+
+  const query =
+    elements.search.value.trim().toLowerCase();
+
+  const filtered =
+    state.posts.filter(post =>
+      post.title.toLowerCase().includes(query)
+    );
+
+
+  elements.counter.innerHTML =
+    '<i class="fa-solid fa-file-pdf"></i> ' +
+    filtered.length + " Posts";
+
+
+  elements.clearSearch.style.display =
+    query ? "block" : "none";
+
+
+  elements.posts.innerHTML = "";
+
+
+  if (!filtered.length) {
+
+    showMessage(
+      query
+        ? "No matching PDF posts found."
+        : "No PDF posts available yet.",
+      "fa-folder-open"
+    );
+
+    return;
+
+  }
+
+
+  const fragment =
+    document.createDocumentFragment();
+
+
+  filtered.forEach(post => {
+
+    const card =
+      document.createElement("a");
+
+    card.className = "post-card";
+
+    card.href = post.url;
+
+    card.target = "_blank";
+
+    card.rel = "noopener noreferrer";
+
+
+    const icon =
+      document.createElement("div");
+
+    icon.className = "pdf-icon";
+
+    const pdfIcon =
+      document.createElement("i");
+
+    pdfIcon.className =
+      "fa-solid fa-file-pdf";
+
+    icon.appendChild(pdfIcon);
+
+
+    const info =
+      document.createElement("div");
+
+    info.className = "post-info";
+
+
+    const title =
+      document.createElement("div");
+
+    title.className = "post-title";
+
+    title.textContent = post.title;
+
+
+    const label =
+      document.createElement("div");
+
+    label.className = "post-label";
+
+    label.innerHTML =
+      '<i class="fa-solid fa-book-open"></i> PDF Resource';
+
+
+    info.append(title, label);
+
+
+    const arrow =
+      document.createElement("div");
+
+    arrow.className = "post-arrow";
+
+    arrow.innerHTML =
+      '<i class="fa-solid fa-arrow-up-right-from-square"></i>';
+
+
+    card.append(icon, info, arrow);
+
+    fragment.appendChild(card);
+
+  });
+
+
+  elements.posts.appendChild(fragment);
+
+}
+
+
+/* ==========================================
+   11. SEARCH
+========================================== */
+
+elements.search.addEventListener("input", renderPosts);
+
+
+elements.clearSearch.addEventListener("click", () => {
+
+  elements.search.value = "";
+
+  renderPosts();
+
+  elements.search.focus();
+
+});
+
+
+/* ==========================================
+   12. LOAD MORE BUTTON
+========================================== */
+
+elements.loadMore.addEventListener("click", () => {
+
+  if (state.error) {
+
+    state.error = false;
+
+    fetchPosts();
+
+    return;
+
+  }
+
+  fetchPosts();
+
+});
+
+
+/* ==========================================
+   13. INITIALIZE
+========================================== */
+
+fetchPosts();
+
+</script>
+
+</body>
+</html>
