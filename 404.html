@@ -1,48 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
-<!-- SEO -->
 <title>404 - Page Not Found | SID Library</title>
-<meta name="description" content="Sorry, the page you are looking for could not be found. Visit SID Library to explore educational PDF books, notes and study materials.">
-<meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#09090b">
-<meta name="author" content="SID Library">
-<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="The page you are looking for could not be found on SID Library.">
 
-<!-- FAVICON -->
-<link rel="icon" type="image/png" sizes="32x32"
-href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s32">
+<link rel="icon" href="https://www.sidlibrary.in/favicon.ico">
 
-<link rel="apple-touch-icon" sizes="180x180"
-href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s180">
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- OPEN GRAPH -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SID Library">
-<meta property="og:title" content="404 - Page Not Found | SID Library">
-<meta property="og:description" content="Explore educational PDF books and study materials at SID Library.">
-<meta property="og:url" content="https://www.sidlibrary.in/">
-
-<!-- EXTERNAL RESOURCES -->
+<!-- Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-
-<!-- FONT AWESOME -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<!-- GOOGLE FONT -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 /* ==========================================
-   SID LIBRARY - 404 PAGE
+   SID LIBRARY - CONFIGURATION
 ========================================== */
 
 :root {
@@ -70,13 +50,21 @@ rel="stylesheet">
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: 'Inter', sans-serif;
   background: var(--background);
   color: var(--text);
   line-height: 1.6;
+}
+
+button, input {
+  font-family: inherit;
 }
 
 a {
@@ -84,18 +72,8 @@ a {
   color: inherit;
 }
 
-button,
-input {
-  font-family: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
 /* ==========================================
-   HEADER
+   HEADER - SAME AS INDEX
 ========================================== */
 
 .sid-header {
@@ -118,6 +96,8 @@ input {
   gap: 20px;
 }
 
+/* ORIGINAL LOGO */
+
 .sid-logo {
   display: flex;
   align-items: center;
@@ -132,6 +112,8 @@ input {
   max-height: 48px;
   object-fit: contain;
 }
+
+/* DESKTOP NAVIGATION */
 
 .sid-nav {
   display: flex;
@@ -166,12 +148,12 @@ input {
   height: 40px;
   align-items: center;
   justify-content: center;
+  border: 0;
   border-radius: 9px;
   background: #f4f4f5;
   color: #18181b;
   font-size: 19px;
   cursor: pointer;
-  border: 0;
 }
 
 /* MOBILE NAVIGATION */
@@ -214,16 +196,17 @@ input {
 }
 
 /* ==========================================
-   MAIN CONTAINER
+   MAIN CONTAINER - SAME AS INDEX
 ========================================== */
 
 .sid-container {
   width: min(900px, 92%);
-  margin: 35px auto;
+  margin: 32px auto;
+  flex: 1;
 }
 
 /* ==========================================
-   ERROR CARD
+   404 ERROR SECTION
 ========================================== */
 
 .error-card {
@@ -231,97 +214,110 @@ input {
   overflow: hidden;
   background: linear-gradient(135deg, #09090b, #27272a);
   color: white;
-  padding: 65px 25px;
+  padding: 45px 30px;
   border-radius: 17px;
+  margin-bottom: 25px;
   text-align: center;
   box-shadow: 0 12px 35px rgba(0,0,0,.08);
-}
-
-.error-card::before {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.045);
-  top: -140px;
-  right: -70px;
 }
 
 .error-card::after {
   content: "";
   position: absolute;
-  width: 200px;
-  height: 200px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
-  background: rgba(255,255,255,.035);
-  bottom: -120px;
-  left: -70px;
-}
-
-.error-content {
-  position: relative;
-  z-index: 2;
+  background: rgba(255,255,255,.05);
+  right: -75px;
+  top: -110px;
 }
 
 .error-icon {
-  width: 78px;
-  height: 78px;
-  margin: 0 auto 20px;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 22px;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  border-radius: 17px;
   background: rgba(255,255,255,.09);
+  color: #fca5a5;
+  font-size: 31px;
+}
+
+.error-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.error-label i {
   color: #60a5fa;
-  font-size: 34px;
 }
 
 .error-code {
-  font-size: clamp(75px, 15vw, 125px);
-  font-weight: 800;
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  font-size: clamp(75px, 17vw, 120px);
   line-height: 1;
-  letter-spacing: -7px;
-  color: white;
-}
-
-.error-title {
-  font-size: clamp(21px, 4vw, 28px);
   font-weight: 800;
-  margin-top: 15px;
+  letter-spacing: -7px;
 }
 
-.error-description {
-  max-width: 480px;
-  margin: 12px auto 0;
+.error-card h1 {
+  position: relative;
+  z-index: 1;
+  margin: 15px 0 10px;
+  font-size: clamp(23px, 5vw, 31px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.error-card p {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: auto;
   color: #a1a1aa;
   font-size: 14px;
   line-height: 1.8;
 }
 
-/* ERROR BUTTONS */
+/* ERROR ACTIONS */
 
-.error-actions {
+.actions {
+  position: relative;
+  z-index: 1;
   display: flex;
+  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 11px;
+  margin-top: 25px;
 }
 
-.error-btn {
+.action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   min-height: 45px;
-  padding: 11px 20px;
+  padding: 11px 19px;
+  border: 1px solid rgba(255,255,255,.16);
   border-radius: 9px;
   font-size: 13px;
   font-weight: 700;
-  transition: .2s;
   cursor: pointer;
-  border: 1px solid transparent;
+  transition: .2s;
 }
 
 .home-btn {
@@ -336,28 +332,27 @@ input {
 
 .back-btn {
   background: rgba(255,255,255,.08);
-  border-color: rgba(255,255,255,.15);
   color: white;
 }
 
 .back-btn:hover {
-  background: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.16);
   transform: translateY(-2px);
 }
 
 /* ==========================================
-   SEARCH
+   SEARCH BOX
 ========================================== */
 
-.search-section {
-  margin-top: 28px;
+.search-wrapper {
+  margin-bottom: 27px;
 }
 
-.search-title {
-  text-align: center;
-  font-size: 17px;
-  font-weight: 800;
-  margin-bottom: 13px;
+.search-heading {
+  margin-bottom: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3f3f46;
 }
 
 .search-box {
@@ -398,13 +393,12 @@ input {
   color: #a1a1aa;
 }
 
-.search-btn {
-  flex-shrink: 0;
+.search-submit {
   height: 42px;
   margin-right: 7px;
-  padding: 0 17px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #09090b;
   color: white;
   font-size: 12px;
@@ -412,44 +406,28 @@ input {
   cursor: pointer;
 }
 
-.search-btn:hover {
-  background: #3f3f46;
-}
-
-/* ==========================================
-   QUICK LINKS
-========================================== */
+/* QUICK LINKS */
 
 .quick-links {
   display: flex;
-  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 23px;
+  gap: 20px;
+  margin-top: 20px;
 }
 
 .quick-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 13px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  color: #52525b;
-  font-size: 12px;
+  color: #d4d4d8;
+  font-size: 11px;
   font-weight: 600;
-  transition: .2s;
 }
 
 .quick-links a:hover {
-  border-color: #a1a1aa;
-  color: #09090b;
+  color: white;
 }
 
 /* ==========================================
-   FOOTER
+   FOOTER - SAME AS INDEX
 ========================================== */
 
 .sid-footer {
@@ -466,7 +444,7 @@ input {
 }
 
 /* ==========================================
-   BACK TO TOP
+   BACK TO TOP - SAME AS INDEX
 ========================================== */
 
 .back-to-top {
@@ -503,18 +481,90 @@ input {
 }
 
 /* ==========================================
-   WHATSAPP BAR
+   WHATSAPP STICKY BAR - SAME AS INDEX
 ========================================== */
 
 .whatsapp-bar {
   display: none;
 }
 
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+  .header-inner {
+    width: 94%;
+  }
+
+  .sid-nav {
+    gap: 16px;
+  }
+
+  .sid-container {
+    width: 94%;
+  }
+}
+
 @media (max-width: 680px) {
+
+  :root {
+    --header-height: 62px;
+  }
 
   body {
     padding-bottom: 56px;
   }
+
+  .sid-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .sid-logo img {
+    max-width: 160px;
+    max-height: 42px;
+  }
+
+  .sid-container {
+    width: 92%;
+    margin: 22px auto;
+  }
+
+  .error-card {
+    padding: 32px 20px;
+    border-radius: 14px;
+  }
+
+  .error-code {
+    font-size: 90px;
+    letter-spacing: -5px;
+  }
+
+  .error-card h1 {
+    font-size: 25px;
+  }
+
+  .error-card p {
+    font-size: 13px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .quick-links {
+    gap: 13px;
+  }
+
+  /* WHATSAPP BAR */
 
   .whatsapp-bar {
     display: flex;
@@ -558,9 +608,15 @@ input {
   }
 
   @keyframes waPulse {
-    0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
-    70% { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
-    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    0% {
+      box-shadow: 0 0 0 0 rgba(37,211,102,.5);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(37,211,102,0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(37,211,102,0);
+    }
   }
 
   .back-to-top {
@@ -570,98 +626,29 @@ input {
     height: 42px;
     border-radius: 10px;
   }
-
 }
 
-/* ==========================================
-   RESPONSIVE
-========================================== */
-
-@media(max-width:850px) {
-
-  .header-inner {
-    width: 94%;
-  }
-
-  .sid-nav {
-    gap: 16px;
-  }
-
-  .sid-container {
-    width: 94%;
-  }
-
-}
-
-@media(max-width:680px) {
-
-  :root {
-    --header-height: 62px;
-  }
-
-  .sid-nav {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: flex;
-  }
-
-  .sid-logo img {
-    max-width: 160px;
-    max-height: 42px;
-  }
-
-  .sid-container {
-    width: 92%;
-    margin: 22px auto;
-  }
-
-  .error-card {
-    padding: 48px 20px;
-    border-radius: 14px;
-  }
-
-  .error-code {
-    letter-spacing: -4px;
-  }
-
-  .error-description {
-    font-size: 13px;
-  }
-
-}
-
-@media(max-width:380px) {
-
+@media (max-width: 380px) {
   .sid-logo img {
     max-width: 135px;
   }
 
-  .error-actions {
-    flex-direction: column;
+  .error-card {
+    padding: 28px 16px;
   }
 
-  .error-btn {
-    width: 100%;
+  .error-code {
+    font-size: 78px;
   }
-
-  .search-btn {
-    padding: 0 11px;
-  }
-
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
 }
-
 </style>
 </head>
 
@@ -682,19 +669,14 @@ input {
       <img
         src="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280"
         alt="SID Library"
-        loading="eager"
-      >
+        loading="eager">
 
     </a>
 
-    <nav class="sid-nav" aria-label="Main navigation">
+    <nav class="sid-nav">
 
       <a href="https://www.sidlibrary.in/" class="nav-home">
         <i class="fa-solid fa-house"></i> Home
-      </a>
-
-      <a href="https://www.sidlibrary.in/#pdf-library">
-        PDF Library
       </a>
 
       <a href="https://www.sidlibrary.in/p/about.html">
@@ -720,14 +702,10 @@ input {
 
   <!-- MOBILE MENU -->
 
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <nav class="mobile-nav" id="mobileNav">
 
     <a href="https://www.sidlibrary.in/">
       <i class="fa-solid fa-house"></i> Home
-    </a>
-
-    <a href="https://www.sidlibrary.in/#pdf-library">
-      <i class="fa-solid fa-file-pdf"></i> PDF Library
     </a>
 
     <a href="https://www.sidlibrary.in/p/about.html">
@@ -744,115 +722,96 @@ input {
 
 
 <!-- ======================================
-     MAIN
+     MAIN CONTENT
 ====================================== -->
 
 <main class="sid-container">
 
-  <!-- ERROR CARD -->
-
   <section class="error-card">
 
-    <div class="error-content">
+    <div class="error-label">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      SID LIBRARY ERROR
+    </div>
 
-      <div class="error-icon">
-        <i class="fa-solid fa-file-circle-question"></i>
-      </div>
+    <div class="error-icon">
+      <i class="fa-solid fa-file-circle-exclamation"></i>
+    </div>
 
-      <div class="error-code">404</div>
+    <div class="error-code">404</div>
 
-      <h1 class="error-title">
-        Oops! Page Not Found
-      </h1>
+    <h1>Oops! Page Not Found</h1>
 
-      <p class="error-description">
-        Sorry, the page you are looking for may have been
-        removed, renamed, or is temporarily unavailable.
-        Let's help you find your way back.
-      </p>
+    <p>
+      Sorry, the page you are looking for doesn't exist,
+      may have been moved, or the URL is incorrect.
+      Let's help you find your way back.
+    </p>
 
-      <div class="error-actions">
+    <div class="actions">
 
-        <a href="https://www.sidlibrary.in/"
-           class="error-btn home-btn">
+      <a href="https://www.sidlibrary.in/"
+         class="action-btn home-btn">
 
-          <i class="fa-solid fa-house"></i>
-          Back to Home
+        <i class="fa-solid fa-house"></i>
+        Back to Home
 
-        </a>
+      </a>
 
-        <button class="error-btn back-btn"
-                id="goBack">
+      <button class="action-btn back-btn" id="goBack">
 
-          <i class="fa-solid fa-arrow-left"></i>
-          Go Back
+        <i class="fa-solid fa-arrow-left"></i>
+        Go Back
 
-        </button>
+      </button>
 
-      </div>
+    </div>
+
+    <div class="quick-links">
+
+      <a href="https://www.sidlibrary.in/">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+
+      <a href="https://www.sidlibrary.in/p/about.html">
+        <i class="fa-solid fa-circle-info"></i> About
+      </a>
+
+      <a href="https://www.sidlibrary.in/p/contact.html">
+        <i class="fa-solid fa-envelope"></i> Contact
+      </a>
 
     </div>
 
   </section>
 
-
   <!-- SEARCH -->
 
-  <section class="search-section">
+  <div class="search-wrapper">
 
-    <h2 class="search-title">
+    <div class="search-heading">
       <i class="fa-solid fa-magnifying-glass"></i>
       Looking for something?
-    </h2>
+    </div>
 
-    <form class="search-box"
-          id="siteSearch"
-          action="https://www.sidlibrary.in/search"
-          method="get">
+    <form class="search-box" id="searchForm">
 
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
       <input
         type="search"
         class="search-input"
-        name="q"
-        placeholder="Search articles and PDF resources..."
+        id="searchInput"
+        placeholder="Search SID Library..."
+        autocomplete="off"
         aria-label="Search SID Library"
-        required
-      >
+        required>
 
-      <button type="submit" class="search-btn">
+      <button type="submit" class="search-submit">
         Search
       </button>
 
     </form>
-
-  </section>
-
-
-  <!-- QUICK LINKS -->
-
-  <div class="quick-links">
-
-    <a href="https://www.sidlibrary.in/">
-      <i class="fa-solid fa-house"></i>
-      Home
-    </a>
-
-    <a href="https://www.sidlibrary.in/search/label/pdf">
-      <i class="fa-solid fa-file-pdf"></i>
-      PDF Resources
-    </a>
-
-    <a href="https://www.sidlibrary.in/p/about.html">
-      <i class="fa-solid fa-circle-info"></i>
-      About
-    </a>
-
-    <a href="https://www.sidlibrary.in/p/contact.html">
-      <i class="fa-solid fa-envelope"></i>
-      Contact
-    </a>
 
   </div>
 
@@ -918,6 +877,15 @@ input {
 
 <script>
 
+/* CONFIGURATION */
+
+const CONFIG = {
+  HOME_URL: "https://www.sidlibrary.in/",
+  SEARCH_URL: "https://www.sidlibrary.in/search?q=",
+  WHATSAPP_URL: "https://whatsapp.com/channel/0029Vb8Ze7gHgZWbRWrWnq2h"
+};
+
+
 /* CURRENT YEAR */
 
 document.getElementById("currentYear").textContent =
@@ -945,16 +913,15 @@ menuToggle.addEventListener("click", () => {
 });
 
 
+/* CLOSE MOBILE MENU */
+
 mobileNav.querySelectorAll("a").forEach(link => {
 
   link.addEventListener("click", () => {
 
     mobileNav.classList.remove("open");
 
-    menuToggle.setAttribute(
-      "aria-expanded",
-      "false"
-    );
+    menuToggle.setAttribute("aria-expanded", "false");
 
     menuToggle.innerHTML =
       '<i class="fa-solid fa-bars"></i>';
@@ -969,17 +936,31 @@ mobileNav.querySelectorAll("a").forEach(link => {
 document.getElementById("goBack").addEventListener("click", () => {
 
   if (
+    window.history.length > 1 &&
     document.referrer &&
     new URL(document.referrer).origin === window.location.origin
   ) {
-
-    history.back();
-
+    window.history.back();
   } else {
-
-    window.location.href = "https://www.sidlibrary.in/";
-
+    window.location.href = CONFIG.HOME_URL;
   }
+
+});
+
+
+/* SEARCH */
+
+document.getElementById("searchForm").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const query =
+    document.getElementById("searchInput").value.trim();
+
+  if (!query) return;
+
+  window.location.href =
+    CONFIG.SEARCH_URL + encodeURIComponent(query);
 
 });
 
@@ -991,13 +972,9 @@ const backToTop = document.getElementById("backToTop");
 window.addEventListener("scroll", () => {
 
   if (window.scrollY > 300) {
-
     backToTop.classList.add("show");
-
   } else {
-
     backToTop.classList.remove("show");
-
   }
 
 }, { passive: true });
