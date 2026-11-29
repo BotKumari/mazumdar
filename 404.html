@@ -8,9 +8,30 @@
 
 <title>404 - Page Not Found | SID Library</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="The page you are looking for could not be found on SID Library.">
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SID Library">
+<meta property="og:title" content="404 - Page Not Found | SID Library">
+<meta property="og:description" content="Sorry, this page could not be found. Visit SID Library to explore educational PDF books and study materials.">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280">
 
-<link rel="icon" href="https://www.sidlibrary.in/favicon.ico">
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="404 - Page Not Found | SID Library">
+<meta name="twitter:description" content="The requested page could not be found. Explore SID Library for educational resources.">
+<meta name="twitter:image" content="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280">
+
+<!-- SID LIBRARY FAVICON -->
+<link rel="icon" type="image/png"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s32"
+sizes="32x32">
+
+<link rel="icon" type="image/png"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s16"
+sizes="16x16">
+
+<link rel="apple-touch-icon"
+href="https://blogger.googleusercontent.com/img/a/AVvXsEgcYdtEhaAa22nJKQ9cx6Rb0-c91m_hM2D6_7QCtoY9_XfIqTLYwkU1B-Eah-lenLqRZUgAwVM-u5XvgXLok6xge7tozkxK2h6DA1H0uKI1NJSd5fFKRNB83gMhtPQzbqTvtwAYxGvEPb6N_-3ZQ1XwcEaW0dT28lr_28p4BMRNQZnT6aweIswW6obi7Ew=s180">
 
 <!-- Font Awesome 6 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -935,15 +956,28 @@ mobileNav.querySelectorAll("a").forEach(link => {
 
 document.getElementById("goBack").addEventListener("click", () => {
 
-  if (
-    window.history.length > 1 &&
-    document.referrer &&
-    new URL(document.referrer).origin === window.location.origin
-  ) {
-    window.history.back();
-  } else {
-    window.location.href = CONFIG.HOME_URL;
+  try {
+
+    const referrer = document.referrer;
+
+    if (
+      window.history.length > 1 &&
+      referrer &&
+      new URL(referrer).origin === window.location.origin
+    ) {
+
+      window.history.back();
+      return;
+
+    }
+
+  } catch (error) {
+
+    // Fallback to homepage
+
   }
+
+  window.location.href = CONFIG.HOME_URL;
 
 });
 
