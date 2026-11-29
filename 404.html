@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+
+<title>404 - Page Not Found | SID Library</title>
+
+<link rel="icon" href="https://www.sidlibrary.in/favicon.ico">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: #f4f4f5;
+  color: #18181b;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  padding: 0 6%;
+}
+
+.logo img {
+  max-width: 175px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 540px;
+  background: white;
+  padding: 45px 30px;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,.045);
+}
+
+.error-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 22px;
+  border-radius: 25px;
+  background: #fef2f2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+}
+
+.error-code {
+  font-size: clamp(75px, 15vw, 110px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -7px;
+  color: #09090b;
+}
+
+h1 {
+  font-size: 23px;
+  font-weight: 800;
+  margin: 18px 0 10px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #71717a;
+  max-width: 390px;
+  margin: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 27px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #e4e4e7;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.btn-home {
+  background: #09090b;
+  color: white;
+  border-color: #09090b;
+}
+
+.btn-home:hover {
+  background: #3f3f46;
+}
+
+.btn-back {
+  background: white;
+  color: #27272a;
+}
+
+.btn-back:hover {
+  background: #f4f4f5;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 390px;
+  height: 48px;
+  margin: 25px auto 0;
+  padding: 0 13px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9px;
+  background: #fafafa;
+}
+
+.search-box i {
+  color: #a1a1aa;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+}
+
+.search-box button {
+  border: 0;
+  background: #09090b;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error-url {
+  margin-top: 23px;
+  font-size: 11px;
+  color: #a1a1aa;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  background: #18181b;
+  color: #a1a1aa;
+  padding: 20px 12px;
+  font-size: 12px;
+}
+
+footer strong {
+  color: white;
+}
+
+@media(max-width:480px) {
+  header {
+    height: 62px;
+    padding: 0 5%;
+  }
+
+  .logo img {
+    max-width: 150px;
+    max-height: 42px;
+  }
+
+  .error-card {
+    padding: 35px 18px;
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="/">
+    <img
+      src="https://blogger.googleusercontent.com/img/a/AVvXsEgo-eE2bDp_GPqsTBB5Rr4-XnXPyXVkSWGNk1WkEAOvyZIppQr5r-j001gvLFC2pBOC0NW37DoRk5vCDJURuHKrGL1Gs5rqZ2a236FUS6MinyjSMP8zlGduQBwTmp0EJ3-N9QRTKABu4aCQ1NtmmtoKHU8_xBck-sG9sDBPmdgxnxaOxaUy1i_IVkkg7Q=s1280"
+      alt="SID Library">
+  </a>
+</header>
+
+<main>
+
+  <section class="error-card">
+
+    <div class="error-icon">
+      <i class="fa-solid fa-file-circle-question"></i>
+    </div>
+
+    <div class="error-code">404</div>
+
+    <h1>Oops! Page Not Found</h1>
+
+    <p class="description">
+      The page you are looking for doesn't exist,
+      has been moved, or the URL may be incorrect.
+      Let's get you back on track!
+    </p>
+
+    <div class="actions">
+
+      <a href="/" class="btn btn-home">
+        <i class="fa-solid fa-house"></i>
+        Back to Home
+      </a>
+
+      <button class="btn btn-back" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Go Back
+      </button>
+
+    </div>
+
+    <form class="search-box" onsubmit="searchSite(event)">
+
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search SID Library..."
+        aria-label="Search website">
+
+      <button type="submit">
+        Search
+      </button>
+
+    </form>
+
+    <div class="error-url" id="errorURL"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span>
+  <strong>SID Library</strong>.
+  All Rights Reserved.
+</footer>
+
+<script>
+
+// Home URL - automatically detects domain
+const HOME = window.location.origin;
+
+// Display current URL
+document.getElementById("errorURL").textContent =
+  "Requested URL: " + window.location.pathname;
+
+// Current year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Go Back
+function goBack() {
+  if (history.length > 1 && document.referrer &&
+      new URL(document.referrer).origin === HOME) {
+    history.back();
+  } else {
+    window.location.href = HOME + "/";
+  }
+}
+
+// Search website
+function searchSite(event) {
+  event.preventDefault();
+
+  const query =
+    document.getElementById("searchInput").value.trim();
+
+  if (!query) return;
+
+  window.location.href =
+    HOME + "/?s=" + encodeURIComponent(query);
+}
+
+</script>
+
+</body>
+</html>
