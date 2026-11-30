@@ -987,7 +987,7 @@ a {
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
       <input
-        type="search"
+        type="text"
         class="search-input"
         id="searchInput"
         placeholder="Search PDF documents..."
@@ -1428,6 +1428,11 @@ function fetchPosts() {
 
     updateLoadMore();
 
+    // Automatically load remaining PDF posts during search
+    if (elements.search.value.trim() && state.hasMore) {
+      fetchPosts();
+    }
+
   };
 
 
@@ -1627,7 +1632,14 @@ function renderPosts() {
    11. SEARCH
 ========================================== */
 
-elements.search.addEventListener("input", renderPosts);
+elements.search.addEventListener("input", () => {
+  renderPosts();
+
+  // Search across all PDF posts
+  if (elements.search.value.trim() && state.hasMore && !state.loading) {
+    fetchPosts();
+  }
+});
 
 
 elements.clearSearch.addEventListener("click", () => {
