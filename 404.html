@@ -898,6 +898,33 @@ a {
 
 <script>
 
+   
+/* ======================================
+   SID ADMIN URL REDIRECT HANDLER
+====================================== */
+
+(function(){
+
+  const path = window.location.pathname;
+
+  // Detect direct Admin Post URL
+  if(
+    path.startsWith("/admin/") &&
+    path.toLowerCase().endsWith(".html") &&
+    path !== "/admin/index.html"
+  ){
+
+    const editorURL =
+      "/admin/index.html?adminPath=" +
+      encodeURIComponent(path);
+
+    window.location.replace(editorURL);
+
+  }
+
+})();
+
+
 /* CONFIGURATION */
 
 const CONFIG = {
