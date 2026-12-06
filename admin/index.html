@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="SID Library Blogger Post Editor">
+<title>SID Blogger Editor | SID Library</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --primary:#f4511e;
+ --primary-dark:#df4618;
+ --dark:#172033;
+ --muted:#788397;
+ --border:#e8ecf3;
+ --surface:#ffffff;
+ --bg:#f5f7fb;
+ --green:#159653;
+ --red:#d93636;
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:
+ radial-gradient(circle at 15% 15%,#fff0e8 0,transparent 30%),
+ radial-gradient(circle at 85% 85%,#e9efff 0,transparent 35%),
+ var(--bg);
+ color:var(--dark);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+}
+
+button,input{
+ font:inherit;
+}
+
+.container{
+ width:100%;
+ max-width:470px;
+}
+
+.card{
+ background:rgba(255,255,255,.94);
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:25px;
+ padding:32px;
+ box-shadow:0 20px 65px rgba(31,45,75,.09);
+ backdrop-filter:blur(15px);
+}
+
+.header{
+ text-align:center;
+ margin-bottom:30px;
+}
+
+.logo{
+ width:68px;
+ height:68px;
+ border-radius:21px;
+ background:linear-gradient(145deg,#ff794b,#ed4516);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:0 auto 18px;
+ box-shadow:0 9px 22px rgba(244,81,30,.25);
+}
+
+.logo svg{
+ width:32px;
+ height:32px;
+}
+
+h1{
+ font-size:24px;
+ font-weight:800;
+ letter-spacing:-.8px;
+ margin-bottom:9px;
+}
+
+.subtitle{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.75;
+ max-width:330px;
+ margin:auto;
+}
+
+.input-section{
+ margin-top:8px;
+}
+
+.label-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:11px;
+}
+
+label{
+ font-size:13px;
+ font-weight:700;
+}
+
+.optional{
+ font-size:10px;
+ color:#929caf;
+}
+
+.input-wrap{
+ position:relative;
+}
+
+.input-icon{
+ position:absolute;
+ left:15px;
+ top:50%;
+ transform:translateY(-50%);
+ width:18px;
+ height:18px;
+ color:#9aa5b6;
+ pointer-events:none;
+}
+
+input{
+ width:100%;
+ height:56px;
+ border:1.5px solid var(--border);
+ border-radius:13px;
+ background:#fff;
+ padding:0 15px 0 44px;
+ outline:none;
+ font-size:12px;
+ color:var(--dark);
+ transition:.25s;
+}
+
+input::placeholder{
+ color:#a7b0bf;
+}
+
+input:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 4px rgba(244,81,30,.09);
+}
+
+.main-btn{
+ width:100%;
+ height:55px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(120deg,#ff6937,#ef471a);
+ color:white;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+ margin-top:14px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ box-shadow:0 7px 17px rgba(244,81,30,.18);
+ transition:.2s;
+}
+
+.main-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 22px rgba(244,81,30,.24);
+}
+
+.main-btn:active{
+ transform:scale(.99);
+}
+
+.main-btn:disabled{
+ opacity:.65;
+ cursor:wait;
+ transform:none;
+}
+
+.main-btn svg{
+ width:18px;
+ height:18px;
+}
+
+.spinner{
+ width:17px;
+ height:17px;
+ border:2px solid rgba(255,255,255,.35);
+ border-top-color:white;
+ border-radius:50%;
+ animation:spin .7s linear infinite;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+.status{
+ display:none;
+ margin-top:17px;
+ padding:14px;
+ border-radius:12px;
+ font-size:12px;
+ line-height:1.7;
+ align-items:flex-start;
+ gap:10px;
+ overflow-wrap:anywhere;
+}
+
+.status.show{
+ display:flex;
+ animation:fadeIn .25s ease;
+}
+
+.status svg{
+ width:19px;
+ height:19px;
+ flex-shrink:0;
+ margin-top:1px;
+}
+
+.status.loading{
+ background:#fff7e9;
+ color:#95600b;
+ border:1px solid #f7e7c6;
+}
+
+.status.success{
+ background:#eaf8ef;
+ color:#187344;
+ border:1px solid #d0eddb;
+}
+
+.status.error{
+ background:#fff0f0;
+ color:#c62828;
+ border:1px solid #f4d5d5;
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.support{
+ margin-top:25px;
+ padding:17px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:#fafbfd;
+}
+
+.support-heading{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:14px;
+}
+
+.support-heading svg{
+ width:17px;
+ height:17px;
+ color:var(--primary);
+}
+
+.support-item{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ margin-top:12px;
+ font-size:11px;
+ color:#718096;
+ line-height:1.6;
+}
+
+.support-item svg{
+ width:16px;
+ height:16px;
+ flex-shrink:0;
+ color:var(--green);
+ margin-top:1px;
+}
+
+.footer{
+ text-align:center;
+ margin-top:25px;
+}
+
+.footer-name{
+ font-size:11px;
+ color:#8792a5;
+ font-weight:600;
+}
+
+.footer-note{
+ font-size:10px;
+ color:#a9b1bf;
+ margin-top:6px;
+}
+
+@media(max-width:480px){
+ body{padding:15px}
+ .card{
+  padding:25px 21px;
+  border-radius:20px;
+ }
+ h1{font-size:22px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<div class="card">
+
+ <!-- HEADER -->
+ <header class="header">
+
+  <div class="logo">
+   <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.8"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h9"/>
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+   </svg>
+  </div>
+
+  <h1>SID Blogger Editor</h1>
+
+  <p class="subtitle">
+   Find your published post and open it
+   directly in your Blogger Dashboard.
+  </p>
+
+ </header>
+
+
+ <!-- INPUT -->
+ <section class="input-section">
+
+  <div class="label-row">
+   <label for="postUrl">Blogger Post URL</label>
+   <span class="optional">Paste your link</span>
+  </div>
+
+  <div class="input-wrap">
+
+   <svg class="input-icon" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+   </svg>
+
+   <input
+    type="url"
+    id="postUrl"
+    placeholder="https://www.sidlibrary.in/2026/12/post.html"
+    autocomplete="url"
+   >
+
+  </div>
+
+  <button class="main-btn" id="submitBtn" onclick="editPost()">
+
+   <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m20 20-4-4"/>
+   </svg>
+
+   <span>Find & Open Editor</span>
+
+  </button>
+
+ </section>
+
+
+ <!-- STATUS -->
+ <div class="status" id="status"
+  role="status" aria-live="polite">
+
+  <svg id="statusIcon" viewBox="0 0 24 24"
+   fill="none" stroke="currentColor"
+   stroke-width="2" stroke-linecap="round"
+   stroke-linejoin="round"></svg>
+
+  <span id="statusText"></span>
+
+ </div>
+
+
+ <!-- SUPPORT -->
+ <section class="support">
+
+  <div class="support-heading">
+
+   <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m9 12 2 2 4-4"/>
+   </svg>
+
+   Supported URL Types
+
+  </div>
+
+  <div class="support-item">
+   <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 12 4 4L19 6"/>
+   </svg>
+   <span>Direct Blogger Post URL through the input box.</span>
+  </div>
+
+  <div class="support-item">
+   <svg viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 12 4 4L19 6"/>
+   </svg>
+   <span>SID Admin URL directly through the browser address bar.</span>
+  </div>
+
+ </section>
+
+
+ <!-- FOOTER -->
+ <footer class="footer">
+  <div class="footer-name">SID Library</div>
+  <div class="footer-note">Blogger Management Tool</div>
+ </footer>
+
+</div>
+
+</main>
+
+
+<script>
+"use strict";
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const BLOG_URL = "https://www.sidlibrary.in";
+
+const BLOG_HOSTS = [
+ "www.sidlibrary.in",
+ "sidlibrary.in"
+];
+
+const ADMIN_HOST = "pdf.sidlibrary.in";
+
+const PAGE_SIZE = 150;
+
+let searching = false;
+
+
+/* =====================================
+   STATUS UI
+===================================== */
+
+const icons = {
+
+ loading:
+ '<circle cx="12" cy="12" r="9" stroke-dasharray="35 20"/>',
+
+ success:
+ '<path d="m5 12 4 4L19 6"/>',
+
+ error:
+ '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/>'
+
+};
+
+function showStatus(message,type){
+
+ const box = document.getElementById("status");
+ const icon = document.getElementById("statusIcon");
+ const text = document.getElementById("statusText");
+
+ box.className = "status show " + type;
+
+ icon.innerHTML = icons[type] || icons.error;
+
+ text.textContent = message;
+
+}
+
+
+/* =====================================
+   BUTTON LOADING
+===================================== */
+
+function setLoading(active){
+
+ const btn = document.getElementById("submitBtn");
+
+ btn.disabled = active;
+
+ if(active){
+
+  btn.innerHTML =
+   '<span class="spinner"></span>' +
+   '<span>Searching Post...</span>';
+
+ }else{
+
+  btn.innerHTML =
+   '<svg viewBox="0 0 24 24" fill="none" ' +
+   'stroke="currentColor" stroke-width="2" ' +
+   'stroke-linecap="round" stroke-linejoin="round">' +
+   '<circle cx="11" cy="11" r="7"/>' +
+   '<path d="m20 20-4-4"/>' +
+   '</svg><span>Find & Open Editor</span>';
+
+ }
+
+}
+
+
+/* =====================================
+   PATH NORMALIZATION
+===================================== */
+
+function normalizePath(path){
+
+ try{
+  path = decodeURIComponent(path);
+ }catch(e){}
+
+ return path.replace(/\/+$/,"").toLowerCase();
+
+}
+
+
+/* =====================================
+   JSONP FEED REQUEST
+===================================== */
+
+function loadFeed(url){
+
+ return new Promise((resolve,reject)=>{
+
+  const callback =
+   "sid_" + Date.now() +
+   "_" + Math.random().toString(36).slice(2);
+
+  const script = document.createElement("script");
+
+  let completed = false;
+
+  const timer = setTimeout(()=>{
+
+   finish(new Error("Blogger Feed request timed out."));
+
+  },15000);
+
+
+  function finish(error,data){
+
+   if(completed)return;
+
+   completed = true;
+
+   clearTimeout(timer);
+
+   delete window[callback];
+
+   script.remove();
+
+   if(error)reject(error);
+   else resolve(data);
+
+  }
+
+
+  window[callback] = data => finish(null,data);
+
+
+  script.onerror = ()=>{
+
+   finish(new Error(
+    "Unable to load Blogger Public Feed."
+   ));
+
+  };
+
+
+  script.src = url + "&callback=" + callback;
+
+  document.head.appendChild(script);
+
+ });
+
+}
+
+
+/* =====================================
+   VALIDATE DIRECT BLOGGER URL
+===================================== */
+
+function getOriginalURL(input){
+
+ let url;
+
+ try{
+
+  url = new URL(input);
+
+ }catch(e){
+
+  throw new Error("Please enter a valid Blogger post URL.");
+
+ }
+
+
+ if(!["http:","https:"].includes(url.protocol)){
+
+  throw new Error("Invalid URL protocol.");
+
+ }
+
+
+ if(!BLOG_HOSTS.includes(url.hostname.toLowerCase())){
+
+  throw new Error("Only SID Library Blogger URLs are supported.");
+
+ }
+
+
+ if(!url.pathname.toLowerCase().endsWith(".html")){
+
+  throw new Error("Please enter a valid published post URL.");
+
+ }
+
+
+ if(url.pathname === "/"){
+
+  throw new Error("Please enter a post URL, not the homepage.");
+
+ }
+
+
+ return new URL(url.pathname,BLOG_URL);
+
+}
+
+
+/* =====================================
+   FIND BLOG ID AND POST ID
+===================================== */
+
+async function findPost(originalURL){
+
+ const targetPath = normalizePath(originalURL.pathname);
+
+ let start = 1;
+ let blogId = "";
+ let total = 0;
+
+ while(true){
+
+  const feedURL =
+   BLOG_URL +
+   "/feeds/posts/default" +
+   "?alt=json-in-script" +
+   "&max-results=" + PAGE_SIZE +
+   "&start-index=" + start;
+
+  const response = await loadFeed(feedURL);
+
+  if(!response || !response.feed){
+
+   throw new Error("Blogger Public Feed is unavailable.");
+
+  }
+
+  const feed = response.feed;
+
+
+  if(!blogId){
+
+   const blogMatch = feed.id?.$t?.match(/blog-(\d+)/);
+
+   if(!blogMatch){
+
+    throw new Error("Blogger Blog ID could not be found.");
+
+   }
+
+   blogId = blogMatch[1];
+
+   total = Number(
+    feed.openSearch$totalResults?.$t || 0
+   );
+
+  }
+
+
+  const entries = feed.entry || [];
+
+
+  for(const entry of entries){
+
+   const alternate = (entry.link || []).find(
+    item => item.rel === "alternate"
+   );
+
+   if(!alternate)continue;
+
+   let postURL;
+
+   try{
+
+    postURL = new URL(alternate.href);
+
+   }catch(e){
+
+    continue;
+
+   }
+
+
+   if(normalizePath(postURL.pathname) !== targetPath){
+
+    continue;
+
+   }
+
+
+   const postMatch = entry.id?.$t?.match(/\.post-(\d+)/);
+
+   if(postMatch){
+
+    return {
+
+     blogId:blogId,
+
+     postId:postMatch[1],
+
+     title:entry.title?.$t || "Untitled Post"
+
+    };
+
+   }
+
+  }
+
+
+  if(entries.length === 0){
+
+   break;
+
+  }
+
+
+  start += entries.length;
+
+
+  if(start > total){
+
+   break;
+
+  }
+
+ }
+
+
+ throw new Error(
+  "Post not found. Check the URL or Blogger Public Feed settings."
+ );
+
+}
+
+
+/* =====================================
+   MAIN EDIT FUNCTION
+===================================== */
+
+async function editPost(adminPath){
+
+ if(searching)return;
+
+ searching = true;
+
+ const input = document.getElementById("postUrl");
+
+ setLoading(true);
+
+
+ try{
+
+  let originalURL;
+
+
+  /* ADMIN URL MODE */
+
+  if(adminPath){
+
+   if(
+    !adminPath.startsWith("/admin/") ||
+    !adminPath.toLowerCase().endsWith(".html")
+   ){
+
+    throw new Error("Invalid Admin URL.");
+
+   }
+
+
+   const originalPath =
+    adminPath.replace(/^\/admin(?=\/)/,"");
+
+   originalURL = new URL(originalPath,BLOG_URL);
+
+  }
+
+
+  /* DIRECT URL MODE */
+
+  else{
+
+   if(!input.value.trim()){
+
+    throw new Error("Please paste a Blogger post URL.");
+
+   }
+
+   originalURL = getOriginalURL(input.value.trim());
+
+  }
+
+
+  showStatus(
+   "Searching Blogger Public Feed. Please wait...",
+   "loading"
+  );
+
+
+  const post = await findPost(originalURL);
+
+
+  const editorURL =
+   "https://www.blogger.com/blog/post/edit/" +
+   post.blogId + "/" + post.postId;
+
+
+  showStatus(
+   "Post found: " + post.title +
+   ". Opening Blogger Editor...",
+   "success"
+  );
+
+
+  window.location.assign(editorURL);
+
+
+ }catch(error){
+
+  showStatus(
+   error.message || "Something went wrong.",
+   "error"
+  );
+
+  searching = false;
+
+  setLoading(false);
+
+ }
+
+}
+
+
+/* =====================================
+   ADMIN URL AUTO DETECTION
+===================================== */
+
+(function(){
+
+ const params = new URLSearchParams(location.search);
+
+ const adminPath = params.get("adminPath");
+
+ if(adminPath){
+
+  /* Clear temporary query parameter */
+
+  history.replaceState(
+   null,
+   "",
+   "/admin/index.html"
+  );
+
+  editPost(adminPath);
+
+ }
+
+})();
+
+
+/* =====================================
+   ENTER KEY SUPPORT
+===================================== */
+
+document.getElementById("postUrl")
+.addEventListener("keydown",function(e){
+
+ if(e.key === "Enter"){
+
+  editPost();
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
