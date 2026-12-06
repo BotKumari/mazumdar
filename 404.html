@@ -903,16 +903,17 @@ a {
    SID ADMIN URL REDIRECT HANDLER
 ====================================== */
 
-(function(){
+(function () {
 
   const path = window.location.pathname;
+  const hostname = window.location.hostname;
 
-  // Detect direct Admin Post URL
-  if(
+  if (
+    hostname === "pdf.sidlibrary.in" &&
     path.startsWith("/admin/") &&
     path.toLowerCase().endsWith(".html") &&
     path !== "/admin/index.html"
-  ){
+  ) {
 
     const editorURL =
       "/admin/index.html?adminPath=" +
