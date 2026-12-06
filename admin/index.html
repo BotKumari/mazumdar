@@ -825,26 +825,22 @@ async function editPost(adminPath){
   let originalURL;
 
 
-  /* ADMIN URL MODE */
+  
+/* DIRECT PDF-DOMAIN URL MODE */
 
-  if(adminPath){
+if (adminPath) {
 
-   if(
-    !adminPath.startsWith("/admin/") ||
-    !adminPath.toLowerCase().endsWith(".html")
-   ){
+   if (
+    !/^\/\d{4}\/\d{2}\/.+\.html$/i.test(adminPath)
+   ) {
 
-    throw new Error("Invalid Admin URL.");
+    throw new Error("Invalid Post URL.");
 
    }
 
+   originalURL = new URL(adminPath, BLOG_URL);
 
-   const originalPath =
-    adminPath.replace(/^\/admin(?=\/)/,"");
-
-   originalURL = new URL(originalPath,BLOG_URL);
-
-  }
+}
 
 
   /* DIRECT URL MODE */
