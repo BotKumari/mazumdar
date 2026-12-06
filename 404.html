@@ -898,9 +898,9 @@ a {
 
 <script>
 
-   
+ 
 /* ======================================
-   SID ADMIN URL REDIRECT HANDLER
+   SID BLOGGER POST URL REDIRECT HANDLER
 ====================================== */
 
 (function () {
@@ -910,9 +910,7 @@ a {
 
   if (
     hostname === "pdf.sidlibrary.in" &&
-    path.startsWith("/admin/") &&
-    path.toLowerCase().endsWith(".html") &&
-    path !== "/admin/index.html"
+    /^\/\d{4}\/\d{2}\/.+\.html$/i.test(path)
   ) {
 
     const editorURL =
@@ -924,7 +922,6 @@ a {
   }
 
 })();
-
 
 /* CONFIGURATION */
 
