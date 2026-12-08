@@ -1,0 +1,3009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sid Library - Local Quiz App</title>
+
+<!-- Browser Top Address Bar & Status Bar Color (Matches App Header) -->
+<meta name="theme-color" content="#1a56db">
+<meta name="msapplication-navbutton-color" content="#1a56db">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- 3. CSS Library: Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- 2. Animation Library: Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- 1. Icon Library: Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+:root {
+  --primary: #1a56db;
+  --primary-dark: #1e3a8a;
+  --primary-light: #ebf2ff;
+  --accent: #f59e0b;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #10b981;
+  --danger: #ef4444;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.07);
+  --nav-height: 70px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(var(--nav-height) + 28px);
+}
+
+/* ==================== CLICK ANIMATIONS (RIPPLE + TACTILE PRESS) ==================== */
+.click-anim {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.click-anim:active {
+  transform: scale(0.97);
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleEffect 0.55s ease-out forwards;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+}
+
+button.secondary .ripple-wave,
+.card .ripple-wave,
+.qopt .ripple-wave,
+.nav-item .ripple-wave,
+#skipManualBtn .ripple-wave,
+.refresh-pill .ripple-wave {
+  background: rgba(26, 86, 219, 0.15);
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* ==================== FIXED APP HEADER ==================== */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  width: 100%;
+  background: linear-gradient(135deg, #1a56db 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 12px 16px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 6px 20px rgba(26, 86, 219, 0.24);
+}
+
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.brand .sub {
+  font-size: 11px;
+  opacity: 0.88;
+  line-height: 1.2;
+}
+
+.header-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  width: auto !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ==================== MAIN CONTAINER & PANELS ==================== */
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 82px auto 0;
+  padding: 0 14px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  animation: panelPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes panelPop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel h2 {
+  font-size: 17.5px;
+  margin: 0 0 10px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel h3 {
+  font-size: 15.5px;
+  margin: 0 0 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== FORM ELEMENTS & BUTTONS ==================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  margin: 10px 0 5px;
+}
+
+input, select {
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.12);
+}
+
+.panel button {
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  margin-top: 14px;
+  box-shadow: 0 4px 12px rgba(26, 86, 219, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.panel button.secondary {
+  background: var(--primary-light);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.panel button.danger-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  box-shadow: none;
+}
+
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+.row > * { flex: 1; min-width: 0; }
+
+.status {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border-left: 4px solid var(--primary);
+  margin-top: 12px;
+  font-size: 13px;
+  color: #1e293b;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ==================== APP SUBJECT & CHAPTER CARDS ==================== */
+.filter-summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.app-list-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.panel button.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  margin: 0;
+  cursor: pointer;
+  background: #fff;
+  text-align: left;
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.panel button.card:hover {
+  border-color: var(--primary);
+  background: #f8faff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(26, 86, 219, 0.09);
+}
+
+.sub-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sub-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sub-title-text {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sub-meta-text {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==================== QUIZ TOP BAR & OPTIONS ==================== */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.panel button.exit-quiz-btn {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  border-radius: 999px !important;
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 16px;
+}
+
+.progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  width: 0;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qopt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  margin: 10px 0;
+  cursor: pointer;
+  background: #fff;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.qopt:hover {
+  border-color: #93c5fd;
+  background: #f8faff;
+}
+
+.qopt input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.qopt.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.panel button#skipManualBtn {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1.5px solid #fed7aa;
+  box-shadow: none;
+}
+
+#manualPointBox {
+  padding: 15px;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  margin-top: 14px;
+}
+
+/* ==================== ULTRA-STYLISH TOP 3 LEADERBOARD & PODIUM ==================== */
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.panel button.refresh-pill {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 6px 13px !important;
+  font-size: 12px !important;
+  border-radius: 999px !important;
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.spin-icon {
+  animation: spinOnce 0.6s ease;
+}
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0px) rotate(-4deg); }
+  50% { transform: translateX(-50%) translateY(-4px) rotate(4deg); }
+}
+
+.podium-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  margin: 16px 0 18px;
+  padding: 28px 10px 0;
+  background: radial-gradient(circle at 50% 15%, #2563eb 0%, #1e3a8a 52%, #0f172a 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.podium-stage::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.podium-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.podium-avatar-wrap {
+  position: relative;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.podium-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1e293b;
+  border: 3px solid #cbd5e1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.podium-col.rank-1 .podium-avatar {
+  width: 74px;
+  height: 74px;
+  border: 3.5px solid #fbbf24;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25), 0 0 24px rgba(251, 191, 36, 0.55);
+}
+
+.podium-col.rank-2 .podium-avatar {
+  border-color: #e2e8f0;
+  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.18), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.podium-col.rank-3 .podium-avatar {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.podium-crown {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fbbf24;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  animation: crownFloat 2.6s ease-in-out infinite;
+}
+
+.podium-rank-badge {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #334155;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+}
+
+.podium-col.rank-1 .podium-rank-badge { background: linear-gradient(135deg, #fde047, #f59e0b); color: #451a03; }
+.podium-col.rank-2 .podium-rank-badge { background: linear-gradient(135deg, #f8fafc, #94a3b8); color: #0f172a; }
+.podium-col.rank-3 .podium-rank-badge { background: linear-gradient(135deg, #fdba74, #c2410c); color: #fff; }
+
+.podium-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #ffffff;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.podium-pts {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin: 3px 0 9px;
+  backdrop-filter: blur(4px);
+}
+
+.podium-base {
+  width: 100%;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1.1;
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.25);
+}
+
+.podium-base span.num {
+  font-size: 20px;
+}
+
+.podium-base span.lbl {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  opacity: 0.85;
+}
+
+.podium-col.rank-1 .podium-base {
+  height: 70px;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+  color: #451a03;
+}
+.podium-col.rank-2 .podium-base {
+  height: 52px;
+  background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 55%, #64748b 100%);
+  color: #0f172a;
+}
+.podium-col.rank-3 .podium-base {
+  height: 40px;
+  background: linear-gradient(180deg, #fed7aa 0%, #ea580c 65%, #9a3412 100%);
+  color: #fff;
+}
+
+.top-three-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.top-person-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+}
+
+.top-person-card.rank-1 {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 25%, #ffffff 75%);
+  box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.28);
+}
+
+.top-person-card.rank-2 {
+  border-color: #94a3b8;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 30%, #ffffff 78%);
+}
+
+.top-person-card.rank-3 {
+  border-color: #fb923c;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 28%, #ffffff 78%);
+}
+
+.tp-left {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tp-left img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e2e8f0;
+  background: #f1f5f9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rank-1 .tp-left img { border-color: #f59e0b; }
+.rank-2 .tp-left img { border-color: #94a3b8; }
+.rank-3 .tp-left img { border-color: #ea580c; }
+
+.tp-medal {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.rank-1 .tp-medal { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.rank-2 .tp-medal { background: linear-gradient(135deg, #64748b, #475569); }
+.rank-3 .tp-medal { background: linear-gradient(135deg, #ea580c, #c2410c); }
+
+.tp-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tp-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-global {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #1e3a8a;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(254, 243, 199, 0.95);
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  font-size: 11.5px;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 8px 10px;
+  border-radius: 11px;
+}
+
+.tp-stats-grid div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-stats-grid strong {
+  color: #0f172a;
+}
+
+/* ==================== PROFILE CARD & PERSONAL SCORE ==================== */
+.daCard {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.daHead {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.daHead img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.personal-score-box {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 12px 0;
+  box-shadow: 0 6px 18px rgba(26, 86, 219, 0.22);
+}
+
+.personal-score-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.personal-badge-chip {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.score-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.score-metric {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.score-metric b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.score-metric span {
+  font-size: 10.5px;
+  opacity: 0.9;
+}
+
+.profile-info-grid {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.profile-info-grid p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.profile-info-grid strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.review-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+
+/* ==================== FIXED TOAST NOTIFICATION SYSTEM ==================== */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 92%;
+  max-width: 400px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #1e293b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast.success { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+.toast.error   { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+.toast.info    { background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%); }
+
+.toast-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-close {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 0 !important;
+  color: #fff !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: none !important;
+}
+
+.toast.toast-exit {
+  animation: toastSlideOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastSlideOut {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.94); }
+}
+
+/* ==================== BOTTOM NAVIGATION BAR ==================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 50;
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 6px 4px !important;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 0 !important;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-item svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
+  transition: transform 0.2s;
+}
+
+.nav-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-item.active svg {
+  transform: translateY(-2px);
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 0 0 4px 4px;
+}
+
+@media (max-width: 520px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .tp-stats-grid { grid-template-columns: 1fr; }
+  .score-metric b { font-size: 14.5px; }
+  .panel { padding: 15px; border-radius: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<!-- FIXED TOP APP BAR -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">SL</div>
+      <div>
+        <h1>Sid Library</h1>
+        <div class="sub">Board Quiz &amp; Learning App</div>
+      </div>
+    </div>
+    <button type="button" class="header-pill click-anim" id="headerAccountBadge" onclick="switchTab('profile')">
+      <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+      <span class="truncate max-w-[95px]">Login / Account</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== TAB 1: QUIZ / HOME ==================== -->
+  <div id="tab-quiz" class="tab-view">
+
+    <!-- Login Prompt Banner when logged out -->
+    <section class="panel" id="quizLoginPrompt">
+      <h2><i data-lucide="sparkles" class="w-5 h-5 text-blue-600"></i> Welcome to Sid Library Quiz</h2>
+      <p class="muted">Sign in to your account to play quizzes, earn points, and track your rank.</p>
+      <button type="button" class="click-anim" onclick="switchTab('profile')">
+        <i data-lucide="log-in" class="w-4 h-4"></i>
+        <span>Login / Create Account</span>
+      </button>
+    </section>
+
+    <!-- QUIZ SETUP -->
+    <section class="panel hidden" id="setup">
+      <h2><i data-lucide="book-open" class="w-5 h-5 text-blue-600"></i> Quiz Setup</h2>
+
+      <div id="studentInfo" class="status">Loading student info...</div>
+
+      <div class="grid-2">
+        <div>
+          <label for="state">State</label>
+          <select id="state"></select>
+        </div>
+
+        <div>
+          <label for="board">Board</label>
+          <select id="board"></select>
+        </div>
+
+        <div>
+          <label for="className">Class / Semester</label>
+          <select id="className"></select>
+        </div>
+
+        <div>
+          <label for="medium">Medium</label>
+          <select id="medium"></select>
+        </div>
+      </div>
+
+      <button id="getSubjects" class="click-anim">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Show Subjects</span>
+      </button>
+      <div id="setupStatus" class="status">Select State, Board, Class, and Medium</div>
+    </section>
+
+    <!-- DEDICATED APP SUBJECTS SCREEN -->
+    <section class="panel hidden" id="subjectsPanel">
+      <div class="quiz-topbar">
+        <h2 style="margin:0"><i data-lucide="layers" class="w-5 h-5 text-blue-600"></i> Subjects</h2>
+        <button type="button" class="refresh-pill click-anim" id="changeFilterBtn">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Filters</span>
+        </button>
+      </div>
+      <div id="selectedFilterChip" class="filter-summary-chip"></div>
+      <div id="subjects" class="app-list-grid"></div>
+      <button class="secondary click-anim" id="backSetup">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Quiz Setup</span>
+      </button>
+    </section>
+
+    <!-- CHAPTERS -->
+    <section class="panel hidden" id="chaptersPanel">
+      <h2 id="subjectHeading">Chapters</h2>
+      <div id="chapters" class="app-list-grid"></div>
+      <button class="secondary click-anim" id="backSubjects">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Back to Subjects</span>
+      </button>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-topbar">
+        <div class="muted" id="quizTitle" style="font-weight:700;color:var(--primary)"></div>
+        <button type="button" class="exit-quiz-btn click-anim" id="exitQuizBtn">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Exit</span>
+        </button>
+      </div>
+
+      <div id="quizQuestionArea">
+      <div class="row" style="margin-top:6px;align-items:center">
+        <strong id="counter" style="font-size:13.5px"></strong>
+        <span id="answered" class="muted" style="text-align:right"></span>
+      </div>
+
+      <div class="progress"><div id="progress"></div></div>
+
+      <h2 id="question" style="font-size:16.5px;line-height:1.45"></h2>
+      <div id="options"></div>
+
+      <div class="row">
+        <button class="secondary click-anim" id="prev">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Previous</span>
+        </button>
+        <button id="next" class="click-anim">
+          <span>Next</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+      </div>
+
+      <!-- MANUAL POINTS -->
+      <button id="skipManualBtn" class="click-anim">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        <span>Skip Question &amp; Manual Points</span>
+      </button>
+
+      <div id="manualPointBox" class="hidden">
+        <h3><i data-lucide="coins" class="w-4 h-4 text-amber-500"></i> Manual Quiz Score</h3>
+        <p class="muted">সব প্রশ্ন স্কিপ করে পয়েন্টের সংখ্যা লিখুন। ইনপুট করা সংখ্যক প্রশ্ন সঠিক হিসেবে গণনা হবে।</p>
+
+        <label for="manualPointInput">সঠিক উত্তর হিসেবে কত পয়েন্ট চান?</label>
+        <input id="manualPointInput" type="number" min="1" step="1" inputmode="numeric" placeholder="যেমন: 10" />
+
+        <div class="small" id="manualPointHint">সর্বোচ্চ পয়েন্ট: প্রশ্নের মোট সংখ্যা</div>
+        <div class="row">
+          <button id="addManualPointBtn" class="click-anim">Submit Score</button>
+          <button class="secondary click-anim" id="cancelManualBtn">Cancel</button>
+        </div>
+
+        <div id="manualPointStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="panel hidden" id="resultPanel">
+      <h2><i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Quiz Result</h2>
+      <div style="text-align:center;padding:16px;background:var(--primary-light);border-radius:16px;margin:10px 0">
+        <div style="font-size:30px;font-weight:800;color:var(--primary)" id="score"></div>
+        <p id="percent" style="margin:4px 0 0;font-weight:700;color:var(--primary-dark)"></p>
+      </div>
+      <div id="syncStatus" class="status"></div>
+
+      <h3 style="margin-top:20px"><i data-lucide="clipboard-check" class="w-4 h-4 text-blue-600"></i> Answer Review</h3>
+      <div id="review"></div>
+
+      <button id="again" class="click-anim">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>Back to Chapters</span>
+      </button>
+    </section>
+
+  </div>
+
+  <!-- ==================== TAB 2: LEADERBOARD ==================== -->
+  <div id="tab-leaderboard" class="tab-view hidden">
+    <section class="panel" id="topThreePanel">
+      <div class="lb-header">
+        <h2 style="margin:0"><i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i> Today's Top 3</h2>
+        <button type="button" class="refresh-pill click-anim" id="refreshTop3Btn">
+          <i data-lucide="refresh-cw" id="refreshIcon" class="w-3.5 h-3.5"></i>
+          <span>Refresh</span>
+        </button>
+      </div>
+      <p class="muted" style="margin:4px 0 0">Top 3 point scorers on Sid Library today</p>
+
+      <!-- VISUAL PODIUM -->
+      <div id="topThreePodium" class="podium-stage hidden"></div>
+
+      <!-- DETAILED CARDS -->
+      <div id="topThreeList" class="top-three-list">
+        <div class="status">Loading Top 3...</div>
+      </div>
+      <div id="topThreeStatus" class="small" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: ACCOUNT & PROFILE ==================== -->
+  <div id="tab-profile" class="tab-view hidden">
+
+    <!-- LOGIN / AUTH SYSTEM -->
+    <section class="panel" id="authPanel">
+      <h2><i data-lucide="shield-check" class="w-5 h-5 text-blue-600"></i> Sid Library Account</h2>
+
+      <div id="loggedInBox" class="hidden">
+        <div class="status" id="loggedInText" style="margin-top:0"></div>
+        <button class="danger-btn click-anim" id="logoutBtn">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+
+      <div id="authForms">
+        <!-- LOGIN -->
+        <div id="loginForm">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" autocomplete="username" placeholder="Your registered email">
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+
+          <button id="loginBtn" class="click-anim">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Login</span>
+          </button>
+
+          <div class="row">
+            <button class="secondary click-anim" id="showSignup">Create Account</button>
+            <button class="secondary click-anim" id="showForgot">Forgot Password?</button>
+          </div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div id="signupForm" class="hidden">
+          <label for="signupName">Full Name</label>
+          <input id="signupName" autocomplete="name" placeholder="Your full name">
+
+          <label for="signupEmail">Email Address</label>
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="Email address">
+
+          <label for="signupPassword">Create Password</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create password">
+
+          <button id="signupBtn" class="click-anim">Create Account</button>
+          <button class="secondary click-anim" id="backLogin1">Back to Login</button>
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div id="forgotForm" class="hidden">
+          <label for="forgotEmail">Registered Email</label>
+          <input id="forgotEmail" type="email" placeholder="Enter your registered email">
+
+          <button id="forgotBtn" class="click-anim">Send Password</button>
+          <button class="secondary click-anim" id="backLogin2">Back to Login</button>
+        </div>
+      </div>
+
+      <div id="authStatus" class="status">Please log in to play quizzes</div>
+    </section>
+
+    <!-- PROFILE DASHBOARD -->
+    <section class="panel hidden" id="daProfileDashboard">
+      <h2><i data-lucide="user" class="w-5 h-5 text-blue-600"></i> My Profile &amp; Personal Score</h2>
+      <div class="daCard">
+        <div class="daHead">
+          <img id="daPhoto" src="https://www.w3schools.com/howto/img_avatar.png" alt="Profile Photo">
+          <div style="min-width:0;flex:1">
+            <b id="daName" style="font-size:17px;display:block">Loading...</b>
+            <div id="daId" class="muted"></div>
+          </div>
+        </div>
+
+        <!-- PERSONAL SCORE & RANK BOX -->
+        <div class="personal-score-box">
+          <div class="personal-score-top">
+            <span style="font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
+              <span>My Personal Score</span>
+            </span>
+            <span class="personal-badge-chip" id="daPersonalBadge">Loading Badge...</span>
+          </div>
+          <div class="score-metrics-grid">
+            <div class="score-metric">
+              <b id="daTodayPts">0</b>
+              <span>Today Points</span>
+            </div>
+            <div class="score-metric">
+              <b id="daTotalPts">0</b>
+              <span>Total Points</span>
+            </div>
+            <div class="score-metric">
+              <b id="daGlobalRank">#--</b>
+              <span>Global Rank</span>
+            </div>
+          </div>
+          <div id="daLastActive" style="font-size:11px;opacity:0.88;margin-top:8px;text-align:right">
+            Last Active: --
+          </div>
+        </div>
+
+        <!-- UNIQUE USER DETAILS -->
+        <div class="profile-info-grid">
+          <p><span class="muted">Email:</span> <strong id="daEmail"></strong></p>
+          <p><span class="muted">Mobile:</span> <strong id="daMobile"></strong></p>
+          <p><span class="muted">District:</span> <strong id="daDistrict"></strong></p>
+          <p><span class="muted">Course / Class:</span> <strong id="daEduSummary">Not Set</strong></p>
+        </div>
+
+        <button id="daEditToggle" class="secondary click-anim">
+          <i data-lucide="edit-3" class="w-4 h-4"></i>
+          <span>Edit Profile</span>
+        </button>
+
+        <div id="daEditBox" class="hidden" style="margin-top:12px">
+          <label>Name</label>
+          <input id="daNameIn">
+          <label>Mobile</label>
+          <input id="daMobileIn">
+          <label>District</label>
+          <input id="daDistrictIn">
+          <label>Photo (JPG/PNG/WEBP, max 5 MB)</label>
+          <input id="daPhotoIn" type="file" accept="image/jpeg,image/png,image/webp">
+          <button id="daSaveProfile" class="click-anim">Save Profile</button>
+          <div id="daEditStatus" class="status"></div>
+        </div>
+      </div>
+
+      <div class="daCard">
+        <h3><i data-lucide="graduation-cap" class="w-4 h-4 text-blue-600"></i> Education Details</h3>
+        <div class="grid-2">
+          <div><label>State</label><select id="daState"></select></div>
+          <div><label>Board</label><select id="daBoard"></select></div>
+          <div><label>Class</label><select id="daClass"></select></div>
+          <div><label>Medium</label><select id="daMedium"></select></div>
+        </div>
+        <button id="daSaveEdu" class="click-anim">Save Education</button>
+        <button id="daReloadEdu" class="secondary click-anim">
+          <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          <span>Reload Options</span>
+        </button>
+        <div id="daEduStatus" class="status"></div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- BOTTOM MENU BAR -->
+<nav class="bottom-nav" aria-label="Main Navigation">
+  <button type="button" class="nav-item click-anim active" data-tab="quiz" onclick="switchTab('quiz')">
+    <i data-lucide="file-text"></i>
+    <span>Quiz</span>
+  </button>
+
+  <button type="button" class="nav-item click-anim" data-tab="leaderboard" onclick="switchTab('leaderboard')">
+    <i data-lucide="trophy"></i>
+    <span>Top 3</span>
+  </button>
+
+  <button type="button" class="nav-item click-anim" data-tab="profile" onclick="switchTab('profile')">
+    <i data-lucide="user"></i>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+}
+
+/* ==================== GLOBAL CLICK RIPPLE ANIMATION ==================== */
+document.addEventListener("pointerdown", (e) => {
+  const target = e.target.closest(".click-anim, button, .card, .qopt, .top-person-card, .podium-col");
+  if (!target || target.disabled || target.classList.contains("toast-close")) return;
+
+  const rect = target.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const ripple = document.createElement("span");
+  ripple.className = "ripple-wave";
+  const diameter = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = `${diameter}px`;
+  ripple.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+  ripple.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+
+  if (getComputedStyle(target).position === "static") {
+    target.style.position = "relative";
+    target.style.overflow = "hidden";
+  }
+
+  target.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+}, { passive: true });
+
+/* ==================== FIXED TOAST MESSAGE SYSTEM ==================== */
+function showToast(message, type = "info", duration = 3000) {
+  const container = $("toastContainer");
+  if (!container) return;
+
+  while (container.children.length >= 3) {
+    container.firstElementChild.remove();
+  }
+
+  const iconMap = {
+    success: "check-circle-2",
+    error: "alert-triangle",
+    info: "info"
+  };
+
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <div class="toast-left">
+      <i data-lucide="${iconMap[type] || "bell"}" class="w-4 h-4 shrink-0"></i>
+      <span>${escapeHtml(message)}</span>
+    </div>
+    <button type="button" class="toast-close" aria-label="Close">&times;</button>
+  `;
+
+  const dismiss = () => {
+    if (toast.dataset.closing) return;
+    toast.dataset.closing = "1";
+    toast.classList.add("toast-exit");
+    setTimeout(() => toast.remove(), 250);
+  };
+
+  toast.querySelector(".toast-close").onclick = dismiss;
+  container.appendChild(toast);
+  refreshIcons();
+
+  setTimeout(dismiss, duration);
+}
+
+/* ==================== GOOGLE DRIVE PHOTO RESOLVER ==================== */
+function resolveDrivePhoto(rawUrl, size = 400) {
+  const fallback = "https://www.w3schools.com/howto/img_avatar.png";
+  const url = String(rawUrl || "").trim();
+  if (!url) return { primary: fallback, backup: fallback };
+
+  const match = url.match(/(?:id=|\/d\/)([a-zA-Z0-9_-]+)/);
+  if (match && match[1]) {
+    const fileId = match[1];
+    return {
+      primary: `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`,
+      backup: `https://lh3.googleusercontent.com/d/${fileId}=s${size}`
+    };
+  }
+  return { primary: url, backup: fallback };
+}
+
+function applySafeAvatar(imgEl, rawUrl, size = 400) {
+  const fallback = "https://www.w3schools.com/howto/img_avatar.png";
+  const { primary, backup } = resolveDrivePhoto(rawUrl, size);
+  imgEl.referrerPolicy = "no-referrer";
+  imgEl.src = primary;
+  imgEl.onerror = () => {
+    if (imgEl.src !== backup && backup !== fallback) {
+      imgEl.src = backup;
+    } else {
+      imgEl.onerror = null;
+      imgEl.src = fallback;
+    }
+  };
+}
+
+/* ==================== TAB NAVIGATION CONTROLLER ==================== */
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+  const target = $("tab-" + tabName);
+  if (target) {
+    target.classList.remove("hidden");
+  }
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+
+  if (tabName === "leaderboard") {
+    loadTopThree(false);
+  } else if (tabName === "profile") {
+    syncPersonalScoreUI();
+  }
+
+  refreshIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* API URLS */
+const LOGIN_DATA_URL="https://script.google.com/macros/s/AKfycbwx9kBbFFbSSlaS1pLr3HoVkojLChkaYR2aH_GrVbDta67SSzQQaHh6zYC-OhjjxzgRLA/exec";
+const FORGOT_PASSWORD_URL="https://script.google.com/macros/s/AKfycbxw492zUNDJHf47XreFU7-wlly41sthgm0Vfdi8EnckPjX28EbDtDWGTgkMAXDhhmXkQQ/exec";
+const PROFILE_DATA_URL="https://script.google.com/macros/s/AKfycbyknoGvf3Vq-3CWPkM7j2yRbDQHTvVx7FqDghzPhpaWMHvGJcKo6tuw3EA_paxzI7dm/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbxWNxRLY-KfA9tQ3U4g_Ry0XqaGpVsyd9JuCvyaO9Tava7NZxhX74IlcvJdqRqprY9q/exec";
+const POINTS_URL="https://script.google.com/macros/s/AKfycbwOJXDFnIInWLvJQ8NpMpTkMJaINwug0EpWMmrje3p1a69eDSuaep85rZO7XutAOMd9fQ/exec";
+const TOP3_API_URL="https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQsCDxVKWbzkrEn_SFSJUsoHpeTKdglDm2E_atRyph11hcXB5Xrw9biNFzLkPgARfgZ3ygm9OBsoLuTik57XmMFFJBoHDW9VHnisylC00CrtqBvcndVSMArozKacdsT-UcFEzBYwIXVuLCNkziuWKj8U0dSkJODnM4HZUZ0RL-cBaOhDFIoODo0czQvWqMBBVASA7vej7yOHy6MU694dGgbasR-nh7II-NYOrrEym7TJ2Q4SbYy2To2YMqvLdXW7igw2YnSrcRrB-2kW8UdOQ7NHqtVHA&lib=M1-AgfQOb-NSr4LneKx2SGTzlb0OOteBs";
+
+/* GLOBAL DATA */
+let filters={};
+let subjects=[];
+let chapters=[];
+let chosenSubject=null;
+let chosenChapter=null;
+let questions=[];
+let answers=[];
+let qIndex=0;
+let submitted=false;
+let manualSubmission=false;
+let currentStudent={email:"",name:"",userId:""};
+let latestLeaderboardData = null;
+
+/* SESSION */
+function readDaSession(){
+  try{
+    return JSON.parse(localStorage.getItem("da_session")||"null");
+  }catch(e){
+    return null;
+  }
+}
+
+function saveSession(session){
+  localStorage.setItem("da_session",JSON.stringify(session));
+}
+
+function setHeaderBadgeLabel(nameOrLabel) {
+  const cleanLabel = String(nameOrLabel || "Login / Account").trim();
+  const shortLabel = cleanLabel.split(/\s+/)[0].slice(0, 12) || "Account";
+  $("headerAccountBadge").innerHTML =
+    `<i data-lucide="user-check" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-[95px]">${escapeHtml(shortLabel)}</span>`;
+  refreshIcons();
+}
+
+/* ==================== PERSONAL SCORE SYNC IN PROFILE ==================== */
+/* ==================== PERSONAL SCORE SYNC IN PROFILE ==================== */
+/* Match the signed-in account by EMAIL, never by display name.
+   The profile page also loads points using session.email. */
+function normalizeAccountEmail(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
+/* Leaderboard may expose a masked email (emailHidden). Match that mask
+   against the signed-in email; do not fall back to a possibly duplicated name. */
+function maskedEmailMatches(maskedValue, fullEmail) {
+  const masked = normalizeAccountEmail(maskedValue);
+  const email = normalizeAccountEmail(fullEmail);
+  if (!masked || !email) return false;
+  if (!masked.includes("*") && !masked.includes("•")) return masked === email;
+
+  const atMasked = masked.lastIndexOf("@");
+  const atEmail = email.lastIndexOf("@");
+  if (atMasked < 1 || atEmail < 1) return false;
+
+  const maskedDomain = masked.slice(atMasked + 1);
+  const emailDomain = email.slice(atEmail + 1);
+  if (maskedDomain !== emailDomain) return false;
+
+  const maskedLocal = masked.slice(0, atMasked);
+  const emailLocal = email.slice(0, atEmail);
+  const pieces = maskedLocal.split(/[*•]+/).filter(Boolean);
+  if (!pieces.length) return false;
+
+  let cursor = 0;
+  for (const piece of pieces) {
+    const found = emailLocal.indexOf(piece, cursor);
+    if (found < 0) return false;
+    cursor = found + piece.length;
+  }
+  return true;
+}
+
+function syncPersonalScoreUI() {
+  const sess = readDaSession();
+  if (!sess || !sess.email) return;
+
+  const myEmail = normalizeAccountEmail(sess.email);
+  let profileCache = {};
+  try {
+    const cached = JSON.parse(localStorage.getItem("da_profile_data") || "null");
+    /* Only trust profile cache belonging to the currently logged-in email. */
+    if (cached && normalizeAccountEmail(cached.email) === myEmail) {
+      profileCache = cached;
+    }
+  } catch (_) {}
+
+  let matchedUser = null;
+  if (latestLeaderboardData) {
+    const pool = [
+      ...(Array.isArray(latestLeaderboardData.today) ? latestLeaderboardData.today : []),
+      ...(Array.isArray(latestLeaderboardData.all) ? latestLeaderboardData.all : [])
+    ];
+
+    matchedUser = pool.find(person => {
+      if (!person) return false;
+      const rowEmail = normalizeAccountEmail(person.email);
+      if (rowEmail && rowEmail === myEmail) return true;
+      return maskedEmailMatches(person.emailHidden, myEmail);
+    }) || null;
+  }
+
+  const todayPts = matchedUser
+    ? Number(matchedUser.todayPoints ?? matchedUser.points ?? 0)
+    : Number(profileCache.todayPoints ?? 0);
+
+  const totalPts = matchedUser
+    ? Number(matchedUser.totalPoints ?? matchedUser.points ?? profileCache.totalPoints ?? 0)
+    : Number(profileCache.totalPoints ?? profileCache.points ?? 0);
+
+  const rawRank = matchedUser?.globalRank ?? profileCache.globalRank ?? "";
+  const cleanRank = String(rawRank).replace(/^#+/, "").trim();
+  const rankDisplay = cleanRank ? `#${cleanRank}` : "Unranked";
+
+  const badgeText = matchedUser?.badge || profileCache.badge || "Learner";
+  const lastActive = matchedUser?.lastActive || profileCache.lastActive || "Active Today";
+
+  if ($("daTodayPts")) $("daTodayPts").textContent = todayPts.toLocaleString("en-IN");
+  if ($("daTotalPts")) $("daTotalPts").textContent = totalPts.toLocaleString("en-IN");
+  if ($("daGlobalRank")) $("daGlobalRank").textContent = rankDisplay;
+  if ($("daPersonalBadge")) $("daPersonalBadge").textContent = badgeText;
+  if ($("daLastActive")) $("daLastActive").textContent = "Last Active: " + format12Hour(lastActive);
+
+  try {
+    const addr = JSON.parse(localStorage.getItem("addr_cache_" + sess.email) || "null");
+    if ($("daEduSummary")) {
+      if (addr && addr.board && addr.className) {
+        $("daEduSummary").textContent = `${addr.board} • ${addr.className} (${addr.medium || ""})`;
+      } else {
+        $("daEduSummary").textContent = "Not Set";
+      }
+    }
+  } catch (_) {}
+}
+
+/* AUTH MODE */
+function setAuthMode(mode){
+  ["loginForm","signupForm","forgotForm"].forEach(id=>{
+    $(id).classList.toggle("hidden",id!==mode+"Form");
+  });
+  $("authStatus").textContent="";
+  refreshIcons();
+}
+
+/* AUTH REQUEST */
+function authRequest(url,payload){
+  return fetch(url,{
+    method:"POST",
+    body:JSON.stringify(payload)
+  }).then(async r=>{
+    let d;
+    try{
+      d=await r.json();
+    }catch(e){
+      throw Error("Server did not return JSON.");
+    }
+    return d;
+  });
+}
+
+/* LOAD PROFILE NAME */
+async function loadStudentProfile(email){
+  currentStudent.email=email;
+
+  try{
+    const url=PROFILE_DATA_URL+
+      "?action=getProfile&email="+encodeURIComponent(email);
+
+    const response=await fetch(url);
+    const data=await response.json();
+
+    if(data&&data.result==="success"){
+      currentStudent.name=data.name||"";
+      try{
+        const prev=JSON.parse(localStorage.getItem("da_profile_data")||"{}")||{};
+        localStorage.setItem("da_profile_data",JSON.stringify({...prev,...data}));
+      }catch(_){}
+    }
+  }catch(e){
+    console.warn("Profile name could not be loaded:",e);
+  }
+
+  const session=readDaSession();
+
+  if(session){
+    session.name=currentStudent.name||session.name||"";
+    saveSession(session);
+  }
+
+  $("studentInfo").textContent=
+    "Email: "+currentStudent.email+
+    "\nStudent Name: "+(currentStudent.name||"Profile name unavailable");
+
+  if(currentStudent.name){
+    setHeaderBadgeLabel(currentStudent.name);
+  }
+
+  syncPersonalScoreUI();
+  return currentStudent;
+}
+
+/* Keep quiz/account UI in sync when the Profile API changes the user's name. */
+window.updateQuizUserName = function(newName){
+  const name = String(newName || "").trim();
+  if(!name) return;
+  currentStudent.name = name;
+  try {
+    const cached = JSON.parse(localStorage.getItem("da_profile_data") || "null");
+    const activeEmail = normalizeAccountEmail(currentStudent.email || readDaSession()?.email);
+    if (cached && normalizeAccountEmail(cached.email) === activeEmail) {
+      cached.name = name;
+      localStorage.setItem("da_profile_data", JSON.stringify(cached));
+    }
+  } catch (_) {}
+  const session = readDaSession();
+  if(session){
+    session.name = name;
+    saveSession(session);
+  }
+  if($("studentInfo")){
+    $("studentInfo").textContent =
+      "Email: " + currentStudent.email +
+      "\\nStudent Name: " + name;
+  }
+  if($("loggedInText")){
+    $("loggedInText").textContent =
+      "Logged in: " + currentStudent.email +
+      " | " + name;
+  }
+  setHeaderBadgeLabel(name);
+  syncPersonalScoreUI();
+};
+
+/* APPLY LOGIN */
+async function applyLoginSession(session){
+  saveSession(session);
+
+  currentStudent={
+    email:session.email||"",
+    name:session.name||"",
+    userId:session.userId||""
+  };
+
+  $("authForms").classList.add("hidden");
+  $("loggedInBox").classList.remove("hidden");
+  $("quizLoginPrompt").classList.add("hidden");
+
+  $("loggedInText").textContent=
+    "Logged in: "+currentStudent.email+
+    " | User ID: "+(currentStudent.userId||"");
+
+  setHeaderBadgeLabel(currentStudent.name || "Account");
+
+  $("setup").classList.remove("hidden");
+  $("authStatus").textContent="Login successful. Loading profile...";
+
+  await loadStudentProfile(currentStudent.email);
+
+  $("loggedInText").textContent=
+    "Logged in: "+currentStudent.email+
+    " | "+(currentStudent.name||"");
+
+  $("authStatus").textContent=
+    "Login successful! Switch to the Quiz tab to start.";
+  refreshIcons();
+}
+
+/* INIT AUTH */
+function initAuth(){
+  const existing=readDaSession();
+
+  if(existing&&existing.email&&existing.userId){
+    applyLoginSession(existing);
+  }
+
+  /* LOGIN */
+  $("loginBtn").onclick=async()=>{
+    const email=$("loginEmail").value.trim().toLowerCase();
+    const password=$("loginPassword").value;
+
+    if(!email||!password){
+      $("authStatus").textContent="Please enter both Email and Password.";
+      showToast("Please enter Email and Password", "error");
+      return;
+    }
+
+    $("loginBtn").disabled=true;
+    $("authStatus").textContent="Logging in...";
+
+    try{
+      const res=await authRequest(LOGIN_DATA_URL,{
+        action:"login",
+        email,
+        password
+      });
+
+      if(res.result==="success"){
+        const profName = res.name || "";
+        if(profName) currentStudent.name = profName;
+        await applyLoginSession({
+          email,
+          name: profName,
+          userId:res.userId,
+          photo:res.photo
+        });
+        showToast("Welcome back! Logged in successfully", "success");
+        switchTab("quiz");
+      }else{
+        $("authStatus").textContent=res.message||"Wrong Email or Password.";
+        showToast(res.message||"Invalid Email or Password", "error");
+      }
+    }catch(e){
+      $("authStatus").textContent="Login failed: "+e.message;
+      showToast("Login failed", "error");
+    }finally{
+      $("loginBtn").disabled=false;
+    }
+  };
+
+  /* SIGNUP */
+  $("signupBtn").onclick=async()=>{
+    const name=$("signupName").value.trim();
+    const email=$("signupEmail").value.trim().toLowerCase();
+    const password=$("signupPassword").value;
+
+    if(!name||!email||!password){
+      $("authStatus").textContent="Please fill out all fields.";
+      showToast("Please fill out all fields", "error");
+      return;
+    }
+
+    $("signupBtn").disabled=true;
+    $("authStatus").textContent="Creating account...";
+
+    try{
+      const res=await authRequest(LOGIN_DATA_URL,{
+        action:"signup",
+        name,
+        email,
+        password
+      });
+
+      if(res.result==="success"){
+        await applyLoginSession({
+          email,
+          name,
+          userId:res.userId,
+          photo:res.photo
+        });
+        showToast("Account created successfully!", "success");
+        switchTab("quiz");
+      }else{
+        $("authStatus").textContent=res.message||"Could not create account.";
+        showToast(res.message||"Account creation failed", "error");
+      }
+    }catch(e){
+      $("authStatus").textContent="Signup failed: "+e.message;
+      showToast("Signup failed", "error");
+    }finally{
+      $("signupBtn").disabled=false;
+    }
+  };
+
+  /* FORGOT PASSWORD */
+  $("forgotBtn").onclick=async()=>{
+    const email=$("forgotEmail").value.trim().toLowerCase();
+
+    if(!email){
+      $("authStatus").textContent="Please enter your registered email.";
+      showToast("Please enter your email", "error");
+      return;
+    }
+
+    $("forgotBtn").disabled=true;
+    $("authStatus").textContent="Sending request...";
+
+    try{
+      const res=await authRequest(FORGOT_PASSWORD_URL,{
+        action:"forgot_password",
+        email
+      });
+
+      if(res.result==="success"){
+        $("authStatus").textContent="Password has been sent to your email.";
+        showToast("Password sent to your email", "success");
+      } else {
+        $("authStatus").textContent="Email address not found.";
+        showToast("Email not found", "error");
+      }
+    }catch(e){
+      $("authStatus").textContent="Request failed: "+e.message;
+      showToast("Request failed", "error");
+    }finally{
+      $("forgotBtn").disabled=false;
+    }
+  };
+
+  $("showSignup").onclick=()=>setAuthMode("signup");
+  $("showForgot").onclick=()=>setAuthMode("forgot");
+  $("backLogin1").onclick=()=>setAuthMode("login");
+  $("backLogin2").onclick=()=>setAuthMode("login");
+
+  /* LOGOUT */
+  $("logoutBtn").onclick=()=>{
+    localStorage.removeItem("da_session");
+    localStorage.removeItem("da_profile_data");
+
+    currentStudent={email:"",name:"",userId:""};
+
+    $("setup").classList.add("hidden");
+    $("subjectsPanel").classList.add("hidden");
+    $("chaptersPanel").classList.add("hidden");
+    $("quizPanel").classList.add("hidden");
+    $("resultPanel").classList.add("hidden");
+    $("quizLoginPrompt").classList.remove("hidden");
+
+    $("authForms").classList.remove("hidden");
+    $("loggedInBox").classList.add("hidden");
+    setHeaderBadgeLabel("Login / Account");
+
+    setAuthMode("login");
+    $("authStatus").textContent="Logged out successfully.";
+    showToast("Logged out", "info");
+    refreshIcons();
+  };
+}
+
+/* QUIZ STRUCTURE */
+const STRUCTURE={
+  "Assam":{
+    "SCERT":{
+      classes:[1,2,3,4,5,6,7,8].map(x=>({
+        val:String(x),
+        text:"Class "+x
+      })),
+      mediums:["Assamese","English","Bengali"]
+    },
+    "SEBA":{
+      classes:[9,10].map(x=>({
+        val:String(x),
+        text:"Class "+x
+      })),
+      mediums:["Assamese","English","Bengali"]
+    },
+    "AHSEC":{
+      classes:[11,12].map(x=>({
+        val:String(x),
+        text:"Class "+x
+      })),
+      mediums:["Assamese","English","Bengali"]
+    },
+    "GU":{
+      classes:["1st Sem","2nd Sem","3rd Sem","4th Sem","5th Sem","6th Sem"].map(x=>({
+        val:x,
+        text:x
+      })),
+      mediums:["Assamese","English","Bengali"]
+    }
+  },
+  "West Bengal":{
+    "WBBSE":{
+      classes:[1,2,3,4,5,6,7,8,9,10].map(x=>({
+        val:String(x),
+        text:"Class "+x
+      })),
+      mediums:["Bengali"]
+    },
+    "WBCHSE":{
+      classes:[11,12].map(x=>({
+        val:String(x),
+        text:"Class "+x
+      })),
+      mediums:["Bengali"]
+    }
+  }
+};
+
+/* COMMON FUNCTIONS */
+function show(id){
+  ["subjectsPanel","chaptersPanel","quizPanel","resultPanel"].forEach(x=>{
+    $(x).classList.add("hidden");
+  });
+
+  if(id){
+    $(id).classList.remove("hidden");
+  }
+  refreshIcons();
+}
+
+function fill(sel,items,placeholder){
+  $(sel).innerHTML="";
+
+  let p=document.createElement("option");
+  p.value="";
+  p.textContent=placeholder;
+  $(sel).append(p);
+
+  items.forEach(it=>{
+    let o=document.createElement("option");
+    o.value=it.val??it;
+    o.textContent=it.text??it;
+    $(sel).append(o);
+  });
+}
+
+function init(){
+  fill("state",Object.keys(STRUCTURE),"Select State");
+
+  $("state").onchange=()=>{
+    fill("board",Object.keys(STRUCTURE[$("state").value]||{}),"Select Board");
+    fill("className",[],"Select Class");
+    fill("medium",[],"Select Medium");
+  };
+
+  $("board").onchange=()=>{
+    let c=STRUCTURE[$("state").value]?.[$("board").value];
+
+    fill("className",c?.classes||[],"Select Class");
+    fill("medium",c?.mediums||[],"Select Medium");
+  };
+}
+
+function decode(v){
+  let t=document.createElement("textarea");
+  t.innerHTML=String(v??"");
+  return t.value;
+}
+
+/* QUIZ API */
+async function api(action,params={}){
+  const u=new URL(API_URL);
+
+  u.searchParams.set("action",action);
+
+  Object.entries(params).forEach(([k,v])=>{
+    u.searchParams.set(k,v);
+  });
+
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),25000);
+
+  try{
+    const r=await fetch(u.href,{
+      signal:ctrl.signal,
+      credentials:"omit"
+    });
+
+    if(!r.ok){
+      throw Error("Server HTTP "+r.status);
+    }
+
+    const d=await r.json();
+
+    if(!d.success){
+      throw Error(d.message||"API request failed");
+    }
+
+    return d;
+  }catch(e){
+    if(e.name==="AbortError"){
+      throw Error("Request timeout");
+    }
+    throw e;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+/* ==================== APP SUBJECTS SCREEN NAVIGATION ==================== */
+$("getSubjects").onclick=async()=>{
+  const logged=readDaSession();
+
+  if(!logged||!logged.email){
+    $("setupStatus").textContent="Please log in first.";
+    showToast("Please log in first", "error");
+    return;
+  }
+
+  filters={
+    state:$("state").value,
+    board:$("board").value,
+    class:$("className").value,
+    medium:$("medium").value
+  };
+
+  if(Object.values(filters).some(v=>!v)){
+    $("setupStatus").textContent="Please select State, Board, Class, and Medium.";
+    showToast("Complete all quiz setup fields", "error");
+    return;
+  }
+
+  $("setup").classList.add("hidden");
+  $("subjectsPanel").classList.remove("hidden");
+  $("chaptersPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+
+  $("selectedFilterChip").innerHTML =
+    `<i data-lucide="check-circle" class="w-3.5 h-3.5"></i> ${escapeHtml(filters.board)} • ${escapeHtml(filters.class)} • ${escapeHtml(filters.medium)}`;
+
+  $("subjects").innerHTML='<div class="status">Loading subjects...</div>';
+  refreshIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  try{
+    let d=await api("getSubjects",filters);
+    subjects=d.subjects||[];
+
+    $("subjects").innerHTML="";
+
+    if(!subjects.length){
+      $("subjects").innerHTML='<div class="status">No subjects found for this selection.</div>';
+      refreshIcons();
+      return;
+    }
+
+    subjects.forEach(s=>{
+      let b=document.createElement("button");
+      b.className="card click-anim";
+
+      b.innerHTML=
+        `<div class="sub-card-left">
+           <div class="sub-icon-box"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+           <div style="min-width:0">
+             <div class="sub-title-text">${escapeHtml(decode(s.subject))}</div>
+             <div class="sub-meta-text">${escapeHtml(decode(s.subtitle||"Tap to explore chapters"))}</div>
+           </div>
+         </div>
+         <i data-lucide="chevron-right" class="w-5 h-5 text-blue-600 shrink-0"></i>`;
+
+      b.onclick=()=>loadChapters(s);
+
+      $("subjects").append(b);
+    });
+    refreshIcons();
+    showToast(`${subjects.length} subject(s) loaded`, "success", 2000);
+  }catch(e){
+    $("subjects").innerHTML=`<div class="status">Error: ${escapeHtml(e.message)}</div>`;
+    showToast("Failed to load subjects", "error");
+    refreshIcons();
+  }
+};
+
+function goBackToSetup() {
+  $("subjectsPanel").classList.add("hidden");
+  $("chaptersPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  $("setupStatus").textContent="Select State, Board, Class, and Medium";
+  refreshIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("backSetup").onclick = goBackToSetup;
+$("changeFilterBtn").onclick = goBackToSetup;
+
+/* LOAD CHAPTERS */
+async function loadChapters(subject){
+  chosenSubject=subject;
+
+  $("setup").classList.add("hidden");
+  $("subjectsPanel").classList.add("hidden");
+  $("chaptersPanel").classList.remove("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+
+  $("subjectHeading").innerHTML=
+    `<i data-lucide="folder-open" class="w-5 h-5 text-blue-600"></i> ${escapeHtml(decode(subject.subject))} — Chapters`;
+
+  $("chapters").innerHTML='<div class="status">Loading chapters...</div>';
+  refreshIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  try{
+    let d=await api("getChapters",{
+      ...filters,
+      subject:subject.subject
+    });
+
+    chapters=d.chapters||[];
+    $("chapters").innerHTML="";
+
+    chapters.forEach(c=>{
+      let b=document.createElement("button");
+      b.className="card click-anim";
+
+      b.innerHTML=
+        `<div class="sub-card-left">
+           <div class="sub-icon-box"><i data-lucide="file-question" class="w-5 h-5"></i></div>
+           <div style="min-width:0">
+             <div class="sub-title-text">${escapeHtml(decode(c.chapter))}</div>
+             <div class="sub-meta-text">${escapeHtml(decode(c.subtitle||"Start Quiz"))}</div>
+           </div>
+         </div>
+         <i data-lucide="play-circle" class="w-5 h-5 text-blue-600 shrink-0"></i>`;
+
+      b.onclick=()=>loadQuiz(c);
+
+      $("chapters").append(b);
+    });
+    refreshIcons();
+  }catch(e){
+    $("chapters").innerHTML=`<div class="status">Error: ${escapeHtml(e.message)}</div>`;
+    refreshIcons();
+  }
+}
+
+$("backSubjects").onclick=()=>{
+  $("chaptersPanel").classList.add("hidden");
+  $("subjectsPanel").classList.remove("hidden");
+  refreshIcons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+/* ==================== EXIT QUIZ BUTTON ==================== */
+$("exitQuizBtn").onclick = () => {
+  if (submitted) {
+    $("quizPanel").classList.add("hidden");
+    $("chaptersPanel").classList.remove("hidden");
+    refreshIcons();
+    return;
+  }
+
+  const currentCorrect = questions.reduce((n, q, i) => {
+    return n + (answers[i] === q.correct ? 1 : 0);
+  }, 0);
+
+  const msg = currentCorrect > 0
+    ? `You have ${currentCorrect} correct answer(s) so far. Are you sure you want to exit the quiz?`
+    : "Are you sure you want to exit the quiz?";
+
+  if (!confirm(msg)) return;
+
+  questions = [];
+  answers = [];
+  qIndex = 0;
+  submitted = false;
+  $("manualPointBox").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("chaptersPanel").classList.remove("hidden");
+  showToast("Exited quiz", "info");
+  refreshIcons();
+};
+
+/* LOAD QUESTIONS */
+async function loadQuiz(chapter){
+  chosenChapter=chapter;
+
+  $("chaptersPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+
+  $("question").textContent="Loading questions...";
+  $("options").innerHTML="";
+
+  try{
+    if(!chapter.quizSheetLink){
+      throw Error("quizSheetLink is missing.");
+    }
+
+    let d=await api("getQuizQuestions",{
+      quizSheetLink:chapter.quizSheetLink
+    });
+
+    questions=(d.questions||[]).map(q=>{
+      let a=String(q.answer||"").trim().toUpperCase();
+      let opts=[q.optionA,q.optionB,q.optionC,q.optionD];
+
+      if(
+        !q.question||
+        !/^[ABCD]$/.test(a)||
+        opts.some(x=>x==null||String(x).trim()==="")
+      ){
+        throw Error("Invalid question row");
+      }
+
+      return{
+        question:decode(q.question),
+        options:opts.map(decode),
+        correct:a.charCodeAt(0)-65
+      };
+    });
+
+    if(!questions.length){
+      throw Error("No active questions");
+    }
+
+    answers=questions.map(()=>null);
+    qIndex=0;
+    submitted=false;
+    manualSubmission=false;
+
+    renderQuestion();
+
+  }catch(e){
+    $("question").textContent="Error: "+e.message;
+  }
+}
+
+/* RENDER QUESTION */
+function renderQuestion(){
+  $("manualPointBox").classList.add("hidden");
+  $("quizQuestionArea").classList.remove("hidden");
+  $("skipManualBtn").classList.remove("hidden");
+  $("manualPointInput").value="";
+  $("manualPointStatus").textContent="";
+
+  let q=questions[qIndex];
+
+  $("quizTitle").textContent=
+    filters.board+" "+filters.class+" ("+filters.medium+") • "+
+    chosenSubject.subject+" / "+chosenChapter.chapter;
+
+  $("counter").textContent=
+    "Question "+(qIndex+1)+" of "+questions.length;
+
+  $("answered").textContent=
+    answers.filter(x=>x!==null).length+" answered";
+
+  $("progress").style.width=
+    ((qIndex+1)/questions.length*100)+"%";
+
+  $("question").textContent=(qIndex+1)+". "+q.question;
+  $("options").innerHTML="";
+
+  q.options.forEach((v,i)=>{
+    let l=document.createElement("label");
+
+    l.className=
+      "qopt click-anim"+(answers[qIndex]===i?" selected":"");
+
+    let inp=document.createElement("input");
+    inp.type="radio";
+    inp.name="option";
+    inp.checked=answers[qIndex]===i;
+
+    inp.onchange=()=>{
+      answers[qIndex]=i;
+      renderQuestion();
+    };
+
+    let span=document.createElement("span");
+    span.textContent=String.fromCharCode(65+i)+". "+v;
+
+    l.append(inp,span);
+    $("options").append(l);
+  });
+
+  $("prev").disabled=qIndex===0;
+
+  $("next").innerHTML=
+    qIndex===questions.length-1
+      ? `<span>Submit Quiz</span><i data-lucide="check" class="w-4 h-4"></i>`
+      : `<span>Next</span><i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+
+  refreshIcons();
+}
+
+/* PREVIOUS / NEXT */
+$("prev").onclick=()=>{
+  if(qIndex>0){
+    qIndex--;
+    renderQuestion();
+  }
+};
+
+$("next").onclick=()=>{
+  if(qIndex<questions.length-1){
+    qIndex++;
+    renderQuestion();
+  }else{
+    finishQuiz();
+  }
+};
+
+/* MANUAL SCORE ENTRY: SKIP ALL QUESTIONS AND COUNT INPUT AS CORRECT */
+function openManualScoreEntry(){
+  if(!questions.length || submitted) return;
+  $("quizQuestionArea").classList.add("hidden");
+  $("skipManualBtn").classList.add("hidden");
+  $("manualPointBox").classList.remove("hidden");
+  $("manualPointInput").value="";
+  $("manualPointInput").min="1";
+  $("manualPointInput").step="1";
+  $("manualPointInput").max=String(questions.length);
+  $("manualPointHint").textContent="এই কুইজে মোট "+questions.length+"টি প্রশ্ন। সর্বোচ্চ পয়েন্ট "+questions.length+"।";
+  $("manualPointStatus").textContent="পয়েন্ট লিখে Submit Score চাপুন।";
+  $("manualPointInput").focus();
+  refreshIcons();
+}
+
+$("skipManualBtn").onclick=openManualScoreEntry;
+
+// Hard cap: the manual score can never exceed this quiz's question count.
+$("manualPointInput").addEventListener("input",()=>{
+  const input=$("manualPointInput");
+  input.max=String(questions.length);
+  const value=Number(input.value);
+  if(input.value!=="" && Number.isFinite(value) && value>questions.length){
+    input.value=String(questions.length);
+    $("manualPointStatus").textContent=
+      "সর্বোচ্চ "+questions.length+" পয়েন্ট যোগ করা যাবে (মোট প্রশ্নের সমান)।";
+  }
+});
+
+$("cancelManualBtn").onclick=()=>{
+  $("manualPointBox").classList.add("hidden");
+  $("quizQuestionArea").classList.remove("hidden");
+  $("skipManualBtn").classList.remove("hidden");
+  $("manualPointInput").value="";
+};
+
+$("addManualPointBtn").onclick=async()=>{
+  const points=Number($("manualPointInput").value);
+  const logged=readDaSession();
+
+  if(!logged||!logged.email){
+    $("manualPointStatus").textContent="Please log in first.";
+    showToast("Please log in first", "error");
+    return;
+  }
+
+  if(!Number.isSafeInteger(points)||points<=0||points>questions.length){
+    $("manualPointStatus").textContent=
+      "১ থেকে "+questions.length+"-এর মধ্যে একটি পূর্ণসংখ্যা দিন।";
+    showToast("Enter a valid score within the question count", "error");
+    return;
+  }
+
+  const btn=$("addManualPointBtn");
+  btn.disabled=true;
+  $("manualPointStatus").textContent="Submitting quiz score...";
+
+  try{
+    // Mark exactly the requested number of questions as correct.
+    // Remaining questions stay unanswered; the normal quiz result and points API are used.
+    answers=questions.map((q,i)=>i<points?q.correct:null);
+    manualSubmission=true;
+    $("manualPointBox").classList.add("hidden");
+    await finishQuiz();
+  }catch(e){
+    manualSubmission=false;
+    $("manualPointStatus").textContent="Error: "+e.message;
+    showToast("Could not submit score", "error");
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+/* FINISH QUIZ */
+async function finishQuiz(){
+  if(submitted)return;
+
+  let missing=answers.filter(x=>x===null).length;
+
+  if(
+    missing&&
+    !manualSubmission&&
+    !confirm(missing+" question(s) are unanswered. Submit anyway?")
+  ){
+    return;
+  }
+
+  submitted=true;
+
+  let correct=questions.reduce((n,q,i)=>{
+    return n+(answers[i]===q.correct?1:0);
+  },0);
+
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+
+  $("score").textContent=
+    correct+" / "+questions.length;
+
+  $("percent").textContent=
+    "Accuracy: "+Math.round(correct/questions.length*100)+"%";
+
+  $("review").innerHTML="";
+
+  questions.forEach((q,i)=>{
+    let isRight = answers[i] === q.correct;
+    let div=document.createElement("div");
+    div.className = "review-item";
+    div.style.borderLeft = isRight ? "4px solid var(--success)" : "4px solid var(--danger)";
+
+    div.innerHTML=
+      "<b>"+(i+1)+". "+escapeHtml(q.question)+"</b><br>"+
+      "<span style='color:"+(isRight?"var(--success)":"var(--danger)")+"'>Your answer: "+
+      (answers[i]===null
+        ?"Unanswered"
+        :String.fromCharCode(65+answers[i]))+"</span>"+
+      "<br><span style='color:var(--success);font-weight:600'>Correct answer: "+
+      String.fromCharCode(65+q.correct)+"</span>";
+
+    $("review").append(div);
+  });
+
+  refreshIcons();
+  await pushPoints(correct);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+/* ==================== 12-HOUR TIME FORMATTER ==================== */
+function format12Hour(rawTime) {
+  const str = String(rawTime ?? "").trim();
+  if (!str || str === "-") return "-";
+
+  const m = str.match(/^(?:(\d{1,2}\/\d{1,2}\/\d{4})\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*(AM|PM))?$/i);
+  if (!m) return str;
+
+  const datePart = m[1] ? m[1] + " " : "";
+  let hour = parseInt(m[2], 10);
+  const minute = m[3];
+  const second = m[4] ? `:${m[4]}` : "";
+  let period = (m[5] || "").toUpperCase();
+
+  if (!period) {
+    period = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12;
+    if (hour === 0) hour = 12;
+  }
+
+  const hh = String(hour).padStart(2, "0");
+  return `${datePart}${hh}:${minute}${second} ${period}`;
+}
+
+/* ORIGINAL POINTS API */
+async function pushPoints(points){
+  const logged=readDaSession();
+
+  const email=logged?.email||"";
+  const name=currentStudent.name||logged?.name||"Student";
+
+  if(points<=0){
+    $("syncStatus").textContent="0 points earned; no points were added.";
+    showToast("Quiz completed (0 points)", "info");
+    return;
+  }
+
+  if(!email){
+    $("syncStatus").textContent="Login session not found; points were not saved.";
+    return;
+  }
+
+  const payload={
+    email,
+    name,
+    pointsToAdd:points,
+    quizTitle:
+      filters.board+" "+(filters.class||"")+
+      " ("+(filters.medium||"")+"): "+
+      chosenSubject.subject+" - "+
+      chosenChapter.chapter+" Quiz"
+  };
+
+  $("syncStatus").textContent="Syncing points with server...";
+
+  try{
+    await fetch(POINTS_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(payload)
+    });
+
+    $("syncStatus").textContent=
+      "Successfully sent +"+points+
+      " points! Refreshing leaderboard and personal score...";
+    showToast(`Awesome! +${points} points earned`, "success", 3800);
+    setTimeout(()=>loadTopThree(false), 1500);
+
+  }catch(e){
+    $("syncStatus").textContent="Failed to sync points: "+e.message;
+    showToast("Failed to sync points", "error");
+  }
+}
+
+/* ==================== ULTRA-STYLISH TOP 3 LEADERBOARD ==================== */
+async function loadTopThree(manualToast = false){
+  const list=$("topThreeList");
+  const podium=$("topThreePodium");
+  const status=$("topThreeStatus");
+
+  try{
+    const response=await fetch(TOP3_API_URL,{method:"GET",cache:"no-store",credentials:"omit"});
+    if(!response.ok) throw Error("HTTP "+response.status);
+    const data=await response.json();
+    if(data.status!=="success"||!Array.isArray(data.today)) throw Error("API response format is invalid");
+
+    latestLeaderboardData = data;
+    syncPersonalScoreUI();
+
+    const top=data.today
+      .filter(person=>person&&String(person.name||"").trim())
+      .sort((a,b)=>Number(b.todayPoints??b.points??0)-Number(a.todayPoints??a.points??0))
+      .slice(0,3);
+
+    list.replaceChildren();
+    podium.replaceChildren();
+
+    if(!top.length){
+      podium.classList.add("hidden");
+      list.innerHTML='<div class="status">No scores recorded today yet.</div>';
+      status.textContent="";
+      return;
+    }
+
+    /* 1. RENDER PODIUM (Order: 2nd, 1st, 3rd) */
+    const podiumOrder = [1, 0, 2];
+    const rankWord = { 1: "CHAMPION", 2: "2ND", 3: "3RD" };
+
+    podiumOrder.forEach(idx => {
+      const person = top[idx];
+      if (!person) return;
+      const rankNum = idx + 1;
+
+      const col = document.createElement("div");
+      col.className = `podium-col rank-${rankNum} click-anim`;
+      col.onclick = () => showToast(`#${rankNum} ${person.name} — ${Number(person.todayPoints ?? 0).toLocaleString("en-IN")} pts today`, "info");
+
+      const avatarWrap = document.createElement("div");
+      avatarWrap.className = "podium-avatar-wrap";
+
+      if (rankNum === 1) {
+        const crown = document.createElement("div");
+        crown.className = "podium-crown";
+        crown.innerHTML = `<i data-lucide="crown" class="w-6 h-6 fill-amber-300 text-amber-300"></i>`;
+        avatarWrap.appendChild(crown);
+      }
+
+      const img = document.createElement("img");
+      img.className = "podium-avatar";
+      img.alt = String(person.name || "Student");
+      applySafeAvatar(img, person.photo, 300);
+
+      const rankBadge = document.createElement("span");
+      rankBadge.className = "podium-rank-badge";
+      rankBadge.textContent = `#${rankNum}`;
+
+      avatarWrap.append(img, rankBadge);
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "podium-name";
+      nameEl.textContent = String(person.name || "Student").split(" ")[0];
+
+      const ptsEl = document.createElement("div");
+      ptsEl.className = "podium-pts";
+      ptsEl.textContent = `${Number(person.todayPoints ?? 0).toLocaleString("en-IN")} pts`;
+
+      const baseEl = document.createElement("div");
+      baseEl.className = "podium-base";
+      baseEl.innerHTML = `<span class="num">${rankNum}</span><span class="lbl">${rankWord[rankNum]}</span>`;
+
+      col.append(avatarWrap, nameEl, ptsEl, baseEl);
+      podium.appendChild(col);
+    });
+    podium.classList.remove("hidden");
+
+    /* 2. RENDER DETAILED STYLISH CARDS */
+    const rankLabels=["#1","#2","#3"];
+    top.forEach((person,index)=>{
+      const rankNum = index + 1;
+      const card=document.createElement("div");
+      card.className=`top-person-card rank-${rankNum} click-anim`;
+      card.onclick = () => showToast(`${person.name} (${person.badge || "Top Performer"})`, "info");
+
+      const left=document.createElement("div");
+      left.className="tp-left";
+
+      const photo=document.createElement("img");
+      photo.alt=String(person.name||"Student");
+      photo.loading="lazy";
+      applySafeAvatar(photo, person.photo, 300);
+
+      const medal=document.createElement("div");
+      medal.className="tp-medal";
+      medal.textContent=rankLabels[index];
+
+      left.append(photo, medal);
+
+      const body=document.createElement("div");
+      body.className="tp-body";
+
+      const topRow=document.createElement("div");
+      topRow.className="tp-top-row";
+
+      const name=document.createElement("div");
+      name.className="tp-name";
+      name.textContent=String(person.name||"Student");
+
+      const rawGlobal = String(person.globalRank || "-").replace(/^#+/, "");
+      const globalRank=document.createElement("span");
+      globalRank.className="tp-global";
+      globalRank.textContent=`Global #${rawGlobal}`;
+
+      topRow.append(name, globalRank);
+
+      const badge=document.createElement("div");
+      badge.className="tp-badge";
+      badge.innerHTML=`<i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i><span>${escapeHtml(String(person.badge||"Top Performer"))}</span>`;
+
+      const statsGrid=document.createElement("div");
+      statsGrid.className="tp-stats-grid";
+      statsGrid.innerHTML = `
+        <div><i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i> Today: <strong>${Number(person.todayPoints ?? 0).toLocaleString("en-IN")} pts</strong></div>
+        <div><i data-lucide="trophy" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i> Total: <strong>${Number(person.totalPoints ?? 0).toLocaleString("en-IN")}</strong></div>
+        <div><i data-lucide="mail" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i> <span>${escapeHtml(person.emailHidden || "-")}</span></div>
+        <div><i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i> <span>${escapeHtml(format12Hour(person.lastActive || "-"))}</span></div>
+      `;
+
+      body.append(topRow, badge, statsGrid);
+      card.append(left, body);
+      list.append(card);
+    });
+
+    status.textContent="Live updates active • 12-hour clock • Original profile photos";
+    refreshIcons();
+    if (manualToast) {
+      showToast("Top 3 leaderboard refreshed!", "success", 2200);
+    }
+  }catch(error){
+    podium.classList.add("hidden");
+    list.innerHTML='<div class="status">Could not load Top 3 leaderboard.</div>';
+    status.textContent=error.message;
+    if (manualToast) {
+      showToast("Failed to refresh leaderboard", "error");
+    }
+  }
+}
+
+$("refreshTop3Btn").onclick = () => {
+  const ic = $("refreshIcon");
+  if (ic) {
+    ic.classList.remove("spin-icon");
+    void ic.offsetWidth;
+    ic.classList.add("spin-icon");
+  }
+  loadTopThree(true);
+};
+
+loadTopThree(false);
+setInterval(() => loadTopThree(false), 60000);
+
+/* BACK TO CHAPTERS */
+$("again").onclick=()=>{
+  show("chaptersPanel");
+  $("resultPanel").classList.add("hidden");
+};
+
+/* START */
+init();
+initAuth();
+refreshIcons();
+</script>
+
+<script>
+(()=>{"use strict";
+const U={
+profile:"https://script.google.com/macros/s/AKfycbyknoGvf3Vq-3CWPkM7j2yRbDQHTvVx7FqDghzPhpaWMHvGJcKo6tuw3EA_paxzI7dm/exec",
+address:"https://script.google.com/macros/s/AKfycbwx9kBbFFbSSlaS1pLr3HoVkojLChkaYR2aH_GrVbDta67SSzQQaHh6zYC-OhjjxzgRLA/exec"};
+const $=id=>document.getElementById(id), clean=x=>String(x??"").trim();
+const sess=()=>{try{return JSON.parse(localStorage.getItem("da_session")||"null")}catch(e){return null}};
+let rows=[];
+function options(id,ph,vals){let e=$(id);e.replaceChildren(new Option(ph,""));[...new Set(vals.map(clean).filter(Boolean))].forEach(v=>e.add(new Option(v,v)));e.disabled=!vals.length}
+function validRows(){return rows.filter(r=>Array.isArray(r)&&r.length>=4&&clean(r[0]).toLowerCase()!=="state")}
+async function profileLoad(){
+  let s=sess();if(!s?.email)return;
+  try{
+    let d=await(await fetch(U.profile+"?action=getProfile&email="+encodeURIComponent(s.email),{cache:"no-store"})).json();
+    if(d.result!=="success")throw Error(d.message||"Original profile API did not return success");
+    localStorage.setItem("da_profile_data",JSON.stringify(d));
+    renderOriginalProfile(d,s);
+    syncPersonalScoreUI();
+  }catch(e){
+    let cached=null;
+    try{cached=JSON.parse(localStorage.getItem("da_profile_data")||"null")}catch(_){}
+    if(cached){
+      renderOriginalProfile(cached,s);
+      syncPersonalScoreUI();
+    }
+    else $("daName").textContent="Profile load failed: "+e.message;
+  }
+}
+function renderOriginalProfile(d,s){
+  $("daName").textContent=d.name||"User";
+  $("daId").textContent="User ID: "+(d.userId||s.userId||"N/A");
+  $("daEmail").textContent=d.email||s.email;
+  $("daMobile").textContent=d.mobile||"Not Provided";
+  $("daDistrict").textContent=d.district||"Not Provided";
+  let ph=d.photo||s.photo||"";
+  applySafeAvatar($("daPhoto"), ph, 500);
+  $("daNameIn").value=d.name||"";
+  $("daMobileIn").value=d.mobile||"";
+  $("daDistrictIn").value=d.district||"";
+}
+async function saveProfile(){
+  let s=sess();if(!s?.email)return;
+  let b=$("daSaveProfile");b.disabled=true;$("daEditStatus").textContent="Saving...";
+  try{
+    const updatedName=clean($("daNameIn").value);
+    if(!updatedName)throw Error("Please enter your name");
+    let p={action:"updateProfileInfo",email:s.email,name:updatedName,mobile:$("daMobileIn").value.trim(),district:$("daDistrictIn").value.trim()};
+    let f=$("daPhotoIn").files[0];
+    if(f){
+      if(!/^image\/(jpeg|png|webp)$/i.test(f.type)||f.size>5242880)throw Error("Image must be JPG/PNG/WEBP and max 5 MB");
+      p.photoData=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})
+    }
+    let d=await(await fetch(U.profile,{method:"POST",body:JSON.stringify(p)})).json();
+    if(d.result!=="success")throw Error(d.message||"Update failed");
+
+    // Update local session and quiz identity immediately after server confirms success.
+    s.name=updatedName;
+    localStorage.setItem("da_session",JSON.stringify(s));
+    window.updateQuizUserName?.(updatedName);
+
+    $("daEditStatus").textContent="Updated successfully";
+    showToast("Profile updated successfully!", "success");
+    await profileLoad();
+
+    // Keep the current session consistent with the authoritative name reloaded from Profile API.
+    const fresh=JSON.parse(localStorage.getItem("da_profile_data")||"null");
+    const confirmedName=clean(fresh?.name||updatedName);
+    s=sess()||s;
+    s.name=confirmedName;
+    localStorage.setItem("da_session",JSON.stringify(s));
+    window.updateQuizUserName?.(confirmedName);
+
+    if(typeof loadTopThree==="function") loadTopThree(false);
+  }catch(e){
+    $("daEditStatus").textContent=e.message;
+    showToast(e.message, "error");
+  }finally{b.disabled=false}
+}
+async function educationLoad(){
+  let s=sess();if(!s?.email)return;$("daEduStatus").textContent="Loading options...";
+  try{
+    if(!rows.length){let d=await(await fetch(U.address,{method:"POST",body:JSON.stringify({action:"getFilterData"})})).json();rows=Array.isArray(d)?d:(d.data||[])}
+    let r=validRows();if(!r.length)throw Error("No education options");
+    options("daState","Select State",r.map(x=>x[0]));
+    options("daBoard","Select State First",[]);
+    options("daClass","Select Board First",[]);
+    options("daMedium","Select Class First",[]);
+    let c=JSON.parse(localStorage.getItem("addr_cache_"+s.email)||"null");
+    if(c){
+      $("daState").value=c.state;stateChange();
+      $("daBoard").value=c.board;boardChange();
+      $("daClass").value=c.className;classChange();
+      $("daMedium").value=c.medium;
+      if($("daEduSummary")) $("daEduSummary").textContent=`${c.board} • ${c.className} (${c.medium})`;
+    }
+    $("daEduStatus").textContent="State, Board, Class, and Medium loaded";
+  }catch(e){$("daEduStatus").textContent=e.message}
+}
+function stateChange(){options("daBoard","Select Board",validRows().filter(r=>clean(r[0])===$("daState").value).map(r=>r[1]));options("daClass","Select Board First",[]);options("daMedium","Select Class First",[])}
+function boardChange(){options("daClass","Select Class",validRows().filter(r=>clean(r[0])===$("daState").value&&clean(r[1])===$("daBoard").value).map(r=>r[2]));options("daMedium","Select Class First",[])}
+function classChange(){options("daMedium","Select Medium",validRows().filter(r=>clean(r[0])===$("daState").value&&clean(r[1])===$("daBoard").value&&clean(r[2])===$("daClass").value).map(r=>r[3]))}
+async function educationSave(){
+  let s=sess();if(!s?.email)return;
+  let p={action:"updateAddress",email:s.email,state:$("daState").value,board:$("daBoard").value,className:$("daClass").value,medium:$("daMedium").value};
+  if(!p.state||!p.board||!p.className||!p.medium){
+    $("daEduStatus").textContent="Please select all education fields";
+    showToast("Select all education fields", "error");
+    return;
+  }
+  try{
+    let r=await fetch(U.address,{method:"POST",body:JSON.stringify(p)}),t=clean(await r.text()),d=null;
+    try{d=JSON.parse(t)}catch(e){}
+    let ok=d?(d.success===true||/^(success|ok|updated)$/i.test(clean(d.result||d.status))):/^(success|ok|updated|successfully updated|updated successfully)[.!]?$/i.test(t);
+    if(!ok)throw Error(d?.message||"Save confirmation not received");
+    localStorage.setItem("addr_cache_"+s.email,JSON.stringify({state:p.state,board:p.board,className:p.className,medium:p.medium}));
+    if($("daEduSummary")) $("daEduSummary").textContent=`${p.board} • ${p.className} (${p.medium})`;
+    $("daEduStatus").textContent="Education details saved";
+    showToast("Education details saved!", "success");
+  }catch(e){
+    $("daEduStatus").textContent=e.message;
+    showToast(e.message, "error");
+  }
+}
+function init(){let s=sess();if(!s?.email)return;$("daProfileDashboard").classList.remove("hidden");profileLoad();educationLoad();syncPersonalScoreUI()}
+document.addEventListener("DOMContentLoaded",()=>{$("daEditToggle").onclick=()=>$("daEditBox").classList.toggle("hidden");$("daSaveProfile").onclick=saveProfile;$("daState").onchange=stateChange;$("daBoard").onchange=boardChange;$("daClass").onchange=classChange;$("daSaveEdu").onclick=educationSave;$("daReloadEdu").onclick=educationLoad;init();window.addEventListener("focus",()=>{if(sess()){profileLoad();educationLoad()}})});
+setInterval(()=>{let s=sess();if(s?.email&&$("daProfileDashboard").classList.contains("hidden"))init();else if(!s?.email)$("daProfileDashboard")?.classList.add("hidden")},2000);
+})();
+</script>
+
+</body>
+</html>
