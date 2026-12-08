@@ -88,7 +88,6 @@ button.secondary .ripple-wave,
 .card .ripple-wave,
 .qopt .ripple-wave,
 .nav-item .ripple-wave,
-#skipManualBtn .ripple-wave,
 .refresh-pill .ripple-wave {
   background: rgba(26, 86, 219, 0.15);
 }
@@ -477,20 +476,6 @@ input:focus, select:focus {
   font-weight: 700;
 }
 
-.panel button#skipManualBtn {
-  background: #fff7ed;
-  color: #c2410c;
-  border: 1.5px solid #fed7aa;
-  box-shadow: none;
-}
-
-#manualPointBox {
-  padding: 15px;
-  background: #f8fafc;
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  margin-top: 14px;
-}
 
 /* ==================== ULTRA-STYLISH TOP 3 LEADERBOARD & PODIUM ==================== */
 .lb-header {
@@ -1236,26 +1221,11 @@ input:focus, select:focus {
         </button>
       </div>
 
-      <!-- MANUAL POINTS -->
-      <button id="skipManualBtn" class="click-anim">
-        <i data-lucide="zap" class="w-4 h-4"></i>
-        <span>Skip Question &amp; Manual Points</span>
+      <!-- SKIP QUESTION -->
+      <button id="skipQuestionBtn" class="secondary click-anim">
+        <i data-lucide="skip-forward" class="w-4 h-4"></i>
+        <span>Skip Question</span>
       </button>
-
-      <div id="manualPointBox" class="hidden">
-        <h3><i data-lucide="coins" class="w-4 h-4 text-amber-500"></i> Add Manual Points</h3>
-        <p class="muted">Skip this question and add custom points directly:</p>
-
-        <label for="manualPointInput">How many points do you want to add?</label>
-        <input id="manualPointInput" type="number" min="1" step="1" placeholder="e.g. 10, 20, 50">
-
-        <div class="row">
-          <button id="addManualPointBtn" class="click-anim">Add Points &amp; Skip</button>
-          <button class="secondary click-anim" id="cancelManualBtn">Cancel</button>
-        </div>
-
-        <div id="manualPointStatus" class="status"></div>
-      </div>
     </section>
 
     <!-- RESULT -->
@@ -2343,7 +2313,6 @@ $("exitQuizBtn").onclick = () => {
   answers = [];
   qIndex = 0;
   submitted = false;
-  $("manualPointBox").classList.add("hidden");
   $("quizPanel").classList.add("hidden");
   $("chaptersPanel").classList.remove("hidden");
   showToast("Exited quiz", "info");
@@ -2405,9 +2374,6 @@ async function loadQuiz(chapter){
 
 /* RENDER QUESTION */
 function renderQuestion(){
-  $("manualPointBox").classList.add("hidden");
-  $("manualPointInput").value="";
-  $("manualPointStatus").textContent="";
 
   let q=questions[qIndex];
 
@@ -2477,79 +2443,13 @@ $("next").onclick=()=>{
   }
 };
 
-/* MANUAL POINTS */
-$("skipManualBtn").onclick=()=>{
-  $("manualPointBox").classList.remove("hidden");
-  $("manualPointInput").value="";
-  $("manualPointStatus").textContent=
-    "Enter points and click Add Points & Skip.";
-  refreshIcons();
-};
-
-$("cancelManualBtn").onclick=()=>{
-  $("manualPointBox").classList.add("hidden");
-};
-
-$("addManualPointBtn").onclick=async()=>{
-  const points=Number($("manualPointInput").value);
-  const logged=readDaSession();
-
-  if(!logged||!logged.email){
-    $("manualPointStatus").textContent="Please log in first.";
-    showToast("Please log in first", "error");
-    return;
-  }
-
-  if(!Number.isSafeInteger(points)||points<=0){
-    $("manualPointStatus").textContent="Please enter a valid positive number.";
-    showToast("Enter a valid point value (1+)", "error");
-    return;
-  }
-
-  const name=currentStudent.name||logged.name||"Student";
-
-  const payload={
-    email:logged.email,
-    name:name,
-    pointsToAdd:points,
-    quizTitle:
-      "Manual Skip Points - "+
-      (chosenSubject?.subject||"")+" - "+
-      (chosenChapter?.chapter||"")+
-      " - Question "+(qIndex+1)
-  };
-
-  const btn=$("addManualPointBtn");
-
-  btn.disabled=true;
-  $("manualPointStatus").textContent="Adding points...";
-
-  try{
-    await fetch(POINTS_URL,{
-      method:"POST",
-      mode:"no-cors",
-      headers:{
-        "Content-Type":"text/plain;charset=utf-8"
-      },
-      body:JSON.stringify(payload)
-    });
-
-    showToast(`+${points} points added!`, "success");
-    setTimeout(()=>loadTopThree(false), 1500);
-    $("manualPointBox").classList.add("hidden");
-
-    if(qIndex<questions.length-1){
-      qIndex++;
-      renderQuestion();
-    }else{
-      finishQuiz();
-    }
-
-  }catch(e){
-    $("manualPointStatus").textContent="Error: "+e.message;
-    showToast("Failed to add points", "error");
-  }finally{
-    btn.disabled=false;
+/* SKIP QUESTION WITHOUT ADDING POINTS */
+$("skipQuestionBtn").onclick=()=>{
+  if(qIndex<questions.length-1){
+    qIndex++;
+    renderQuestion();
+  }else{
+    finishQuiz();
   }
 };
 
